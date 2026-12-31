@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.phase2
+.models/
+.phase6
+.nli/
+.fresh-password
+results/
+.env.*
+!.env.example
+/release/
