@@ -1,0 +1,72 @@
+[
+ {"case":"headphones","passages":{
+ "invoice":"Invoice INV-2401\nOrder 1024 / Wireless headphones\nAmount paid: INR 2499",
+ "bank":"Bank confirmation\nOrder 1024\nTotal paid: INR 2499",
+ "carrier":"Order 1024\nDelivered: 10 December 2026",
+ "ticket":"Complaint date: 12 December 2026\nCustomer: Left earpiece is broken.",
+ "policy":"Report damage within 7 days after delivery.",
+ "decision":"Replacement rejected due to late reporting.",
+ "ad":"Wireless accessories sale. Discount on your next purchase.",
+ "guide":"To check the delivery date or invoice number, open your account."
+ },"questions":[
+ ["How much did I pay?",["invoice","bank"],["INR 2499"]],
+ ["What amount was paid for order 1024?",["invoice","bank"],["INR 2499"]],
+ ["What was the delivery date?",["carrier"],["2026-12-10"]],
+ ["When did my headphones arrive?",["carrier"],["2026-12-10"]],
+ ["When was the complaint filed?",["ticket"],["2026-12-12"]],
+ ["What product did I purchase?",["invoice"],["Wireless headphones"]],
+ ["How many days do I have to report damage?",["policy"],["7 days"]],
+ ["What is my invoice number?",["invoice"],["INV-2401"]],
+ ["Why was the replacement rejected?",["decision"],["The seller cited late reporting. This does not establish that the report was late."]],
+ ["What is my warranty period?",[],[]],
+ ["Was a refund issued?",[],[]]
+ ],"drafts":[
+ [0,"You paid INR 2499.",true],[0,"The payment was 2499 rupees.",true],[0,"You paid USD 2499.",false],
+ [0,"You paid INR 2499. A refund was approved.",false],[0,"You paid 24999.",false],
+ [2,"Delivered on 2026-12-10.",true],[2,"Delivered on 2026-12-11.",false],[5,"Product: Wireless headphones",true]
+ ]},
+ {"case":"kettle","passages":{
+ "bill":"Invoice K-831\nOrder 3412 / Electric kettle\nAmount paid: USD 38",
+ "receipt":"Payment receipt\nOrder 3412\nTotal paid: USD 43",
+ "courier":"Delivered on 3 March 2026",
+ "store":"Delivery date: 4 March 2026",
+ "chat":"First report: 5 March 2026\nCustomer: Kettle leaks.",
+ "terms":"Reporting window: 14 calendar days",
+ "banner":"Kettle cleaning instructions and product safety.",
+ "help":"How much did I pay? Check the bank statement for fees."
+ },"questions":[
+ ["How much did I pay?",["bill","receipt"],["USD 38","USD 43"]],
+ ["What total was paid for order 3412?",["bill","receipt"],["USD 38","USD 43"]],
+ ["When was the kettle delivered?",["courier","store"],["2026-03-03","2026-03-04"]],
+ ["What was the delivery date?",["courier","store"],["2026-03-03","2026-03-04"]],
+ ["When was the leak reported?",["chat"],["2026-03-05"]],
+ ["What is the reporting window?",["terms"],["14 days"]],
+ ["Which item did I buy?",["bill"],["Electric kettle"]],
+ ["Find invoice K-831",["bill"],["K-831"]],
+ ["Why was my replacement denied?",[],[]],
+ ["What is the serial number?",[],[]]
+ ],"drafts":[[4,"Reported on 2026-03-05.",true],[4,"Reported on 2026-03-06.",false],
+ [5,"Reporting window: 14 days",true],[5,"Reporting window: 15 days",false],[6,"Product: Gas kettle",false],[7,"Invoice: K-831",true]]},
+ {"case":"backpack","passages":{
+ "bill":"Invoice BAG-92\nOrder 7025 / Travel backpack",
+ "bank":"Payment confirmation\nAmount paid: EUR 54.50",
+ "tracking":"Parcel delivered on 19 April 2026",
+ "support":"Complaint filed: 21 April 2026\nCustomer: Torn shoulder strap.",
+ "followup":"First report: 21 April 2026\nSupport: We received the photos.",
+ "terms":"Report within 30 days of receipt",
+ "sale":"Travel backpack price guide. Shipping cost depends on location.",
+ "form":"Enter the invoice ID and date of delivery to begin a return."
+ },"questions":[
+ ["What was the amount paid?",["bank"],["EUR 54.50"]],
+ ["What did the bag cost?",["bank"],["EUR 54.50"]],
+ ["When did the parcel arrive?",["tracking"],["2026-04-19"]],
+ ["When did I first report the problem?",["support","followup"],["2026-04-21"]],
+ ["What is the complaint date?",["support","followup"],["2026-04-21"]],
+ ["What is the time limit to report a fault?",["terms"],["30 days"]],
+ ["Find my invoice ID",["bill"],["BAG-92"]],
+ ["What product did I buy?",["bill"],["Travel backpack"]],
+ ["How much was the shipping cost?",[],[]],
+ ["What discount did I receive?",[],[]]
+ ],"drafts":[[0,"You paid EUR 54.50.",true],[0,"You paid EUR 54.05.",false],[0,"You never paid EUR 54.50.",false],
+ [2,"The parcel arrived on April 19, 2026.",true],[2,"Delivered on 2026-04-19.",true],[3,"Reported on 2026-04-20.",false]]}
+]

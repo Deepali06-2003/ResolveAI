@@ -1,0 +1,2364 @@
+{
+  "model": "all-MiniLM-L6-v2:1110a243fdf4:uint8:160-32:v1",
+  "system": "Linux x86_64",
+  "python": "3.12.16",
+  "onnx": "1.32.0",
+  "dataset_sha256": "c64a2e6117f4de3381925c12ed7ae3527db494d564da9f73834ac6850194c708",
+  "repeats": 5,
+  "questions": [
+    {
+      "case": "headphones",
+      "question": "How much did I pay?",
+      "gold": [
+        "invoice",
+        "bank"
+      ],
+      "expected": [
+        "INR 2499"
+      ],
+      "dense": {
+        "ids": [
+          "invoice",
+          "bank",
+          "ad",
+          "policy",
+          "guide",
+          "carrier",
+          "decision",
+          "ticket"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          5.016369,
+          6.146631,
+          5.784732,
+          3.909413,
+          4.835148
+        ]
+      },
+      "response_ms": [
+        15.307977,
+        5.251781,
+        6.898852,
+        4.097074,
+        8.414816
+      ],
+      "hybrid": {
+        "ids": [
+          "invoice",
+          "bank",
+          "ad",
+          "policy",
+          "guide",
+          "carrier",
+          "decision",
+          "ticket"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.460902,
+          4.93891,
+          6.301535,
+          3.68713,
+          8.092757
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Amount \u2014 INR 2499 [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "What amount was paid for order 1024?",
+      "gold": [
+        "invoice",
+        "bank"
+      ],
+      "expected": [
+        "INR 2499"
+      ],
+      "response_ms": [
+        6.462218,
+        13.181141,
+        6.164464,
+        6.116683,
+        4.507578
+      ],
+      "hybrid": {
+        "ids": [
+          "bank",
+          "invoice",
+          "carrier",
+          "guide",
+          "decision",
+          "policy",
+          "ticket",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          6.226288,
+          12.4557,
+          5.95828,
+          5.882468,
+          4.167739
+        ]
+      },
+      "dense": {
+        "ids": [
+          "bank",
+          "carrier",
+          "invoice",
+          "guide",
+          "decision",
+          "policy",
+          "ticket",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          8.254627,
+          6.790389,
+          3.425321,
+          3.977244,
+          5.177688
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Amount \u2014 INR 2499 [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "What was the delivery date?",
+      "gold": [
+        "carrier"
+      ],
+      "expected": [
+        "2026-12-10"
+      ],
+      "dense": {
+        "ids": [
+          "guide",
+          "carrier",
+          "policy",
+          "bank",
+          "ticket",
+          "invoice",
+          "ad",
+          "decision"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.528429,
+          4.23165,
+          2.914893,
+          2.655628,
+          4.415918
+        ]
+      },
+      "response_ms": [
+        2.826061,
+        4.935061,
+        3.163133,
+        4.431769,
+        3.233086
+      ],
+      "hybrid": {
+        "ids": [
+          "guide",
+          "policy",
+          "ticket",
+          "carrier",
+          "bank",
+          "invoice",
+          "ad",
+          "decision"
+        ],
+        "metrics": {
+          "MRR": 0.25,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          2.545074,
+          4.626044,
+          2.833989,
+          4.044783,
+          2.954474
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Delivery date \u2014 2026-12-10 [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "When did my headphones arrive?",
+      "gold": [
+        "carrier"
+      ],
+      "expected": [
+        "2026-12-10"
+      ],
+      "response_ms": [
+        4.782827,
+        6.037067,
+        7.522772,
+        4.941112,
+        6.386624
+      ],
+      "hybrid": {
+        "ids": [
+          "invoice",
+          "ticket",
+          "ad",
+          "guide",
+          "policy",
+          "carrier",
+          "bank",
+          "decision"
+        ],
+        "metrics": {
+          "MRR": 0.16666666666666666,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          4.456205,
+          5.677015,
+          7.038911,
+          4.545704,
+          6.100208
+        ]
+      },
+      "dense": {
+        "ids": [
+          "invoice",
+          "ticket",
+          "ad",
+          "guide",
+          "policy",
+          "carrier",
+          "bank",
+          "decision"
+        ],
+        "metrics": {
+          "MRR": 0.16666666666666666,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          3.357454,
+          2.78438,
+          5.607991,
+          6.54659,
+          6.404266
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Delivery date \u2014 2026-12-10 [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "When was the complaint filed?",
+      "gold": [
+        "ticket"
+      ],
+      "expected": [
+        "2026-12-12"
+      ],
+      "dense": {
+        "ids": [
+          "decision",
+          "ticket",
+          "policy",
+          "guide",
+          "carrier",
+          "bank",
+          "invoice",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          8.50199,
+          4.076405,
+          4.258749,
+          3.077372,
+          2.934809
+        ]
+      },
+      "response_ms": [
+        2.821982,
+        4.33618,
+        4.230763,
+        4.441052,
+        3.377953
+      ],
+      "hybrid": {
+        "ids": [
+          "ticket",
+          "decision",
+          "policy",
+          "guide",
+          "carrier",
+          "bank",
+          "invoice",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          2.541563,
+          4.041812,
+          3.748128,
+          3.519069,
+          3.081142
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Possible first report date \u2014 2026-12-12 [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "What product did I purchase?",
+      "gold": [
+        "invoice"
+      ],
+      "expected": [
+        "Wireless headphones"
+      ],
+      "response_ms": [
+        3.235574,
+        5.129218,
+        8.240304,
+        7.93253,
+        5.146178
+      ],
+      "hybrid": {
+        "ids": [
+          "ad",
+          "decision",
+          "carrier",
+          "policy",
+          "invoice",
+          "guide",
+          "ticket",
+          "bank"
+        ],
+        "metrics": {
+          "MRR": 0.2,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          2.750529,
+          4.838942,
+          5.938842,
+          6.990995,
+          4.85914
+        ]
+      },
+      "dense": {
+        "ids": [
+          "ad",
+          "decision",
+          "carrier",
+          "policy",
+          "invoice",
+          "guide",
+          "ticket",
+          "bank"
+        ],
+        "metrics": {
+          "MRR": 0.2,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          4.132143,
+          2.822457,
+          10.410748,
+          7.272885,
+          6.607973
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Product \u2014 Wireless headphones [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "How many days do I have to report damage?",
+      "gold": [
+        "policy"
+      ],
+      "expected": [
+        "7 days"
+      ],
+      "dense": {
+        "ids": [
+          "policy",
+          "ticket",
+          "decision",
+          "guide",
+          "bank",
+          "invoice",
+          "carrier",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.304816,
+          6.558138,
+          5.345125,
+          6.680459,
+          3.323891
+        ]
+      },
+      "response_ms": [
+        4.308582,
+        8.851091,
+        5.447155,
+        4.61727,
+        3.795817
+      ],
+      "hybrid": {
+        "ids": [
+          "policy",
+          "ticket",
+          "decision",
+          "guide",
+          "bank",
+          "invoice",
+          "carrier",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.807945,
+          7.997094,
+          5.104773,
+          4.332828,
+          3.50894
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Reporting window \u2014 7 days [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "What is my invoice number?",
+      "gold": [
+        "invoice"
+      ],
+      "expected": [
+        "INV-2401"
+      ],
+      "response_ms": [
+        4.892198,
+        9.518168,
+        9.08532,
+        4.996347,
+        4.348994
+      ],
+      "hybrid": {
+        "ids": [
+          "guide",
+          "invoice",
+          "bank",
+          "carrier",
+          "policy",
+          "ticket",
+          "decision",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.441751,
+          7.799931,
+          8.478923,
+          4.110335,
+          4.074007
+        ]
+      },
+      "dense": {
+        "ids": [
+          "guide",
+          "invoice",
+          "bank",
+          "carrier",
+          "policy",
+          "ticket",
+          "decision",
+          "ad"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.141643,
+          9.110547,
+          3.562505,
+          6.500677,
+          5.714269
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Invoice id \u2014 INV-2401 [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "Why was the replacement rejected?",
+      "gold": [
+        "decision"
+      ],
+      "expected": [
+        "The seller cited late reporting. This does not establish that the report was late."
+      ],
+      "dense": {
+        "ids": [
+          "decision",
+          "ticket",
+          "carrier",
+          "ad",
+          "invoice",
+          "bank",
+          "policy",
+          "guide"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.811402,
+          4.599951,
+          2.757419,
+          5.835439,
+          5.348434
+        ]
+      },
+      "response_ms": [
+        3.495628,
+        19.028532,
+        4.137744,
+        4.084754,
+        4.783796
+      ],
+      "hybrid": {
+        "ids": [
+          "decision",
+          "ticket",
+          "carrier",
+          "ad",
+          "invoice",
+          "bank",
+          "policy",
+          "guide"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.105322,
+          17.596106,
+          3.842966,
+          3.814109,
+          4.38232
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Stated reason \u2014 The seller cited late reporting. This does not establish that the report was late. [1]"
+    },
+    {
+      "case": "headphones",
+      "question": "What is my warranty period?",
+      "gold": [],
+      "expected": [],
+      "response_ms": [
+        5.088691,
+        4.067063,
+        5.59558,
+        2.715348,
+        5.585538
+      ],
+      "hybrid": {
+        "ids": [
+          "policy",
+          "ticket",
+          "decision",
+          "guide",
+          "carrier",
+          "invoice",
+          "ad",
+          "bank"
+        ],
+        "metrics": {},
+        "ms": [
+          5.069088,
+          4.048488,
+          5.578976,
+          2.698977,
+          5.570504
+        ]
+      },
+      "dense": {
+        "ids": [
+          "policy",
+          "ticket",
+          "decision",
+          "guide",
+          "carrier",
+          "invoice",
+          "ad",
+          "bank"
+        ],
+        "metrics": {},
+        "ms": [
+          4.419039,
+          6.29697,
+          2.245965,
+          4.949031,
+          5.167678
+        ]
+      },
+      "correct": true,
+      "status": "insufficient",
+      "answer": "I couldn't verify that from the evidence in this case."
+    },
+    {
+      "case": "headphones",
+      "question": "Was a refund issued?",
+      "gold": [],
+      "expected": [],
+      "dense": {
+        "ids": [
+          "bank",
+          "decision",
+          "guide",
+          "invoice",
+          "policy",
+          "carrier",
+          "ad",
+          "ticket"
+        ],
+        "metrics": {},
+        "ms": [
+          5.725132,
+          7.90053,
+          3.423038,
+          3.596197,
+          3.486025
+        ]
+      },
+      "response_ms": [
+        4.257235,
+        4.32469,
+        5.031063,
+        5.431228,
+        4.525031
+      ],
+      "hybrid": {
+        "ids": [
+          "bank",
+          "decision",
+          "guide",
+          "invoice",
+          "policy",
+          "carrier",
+          "ad",
+          "ticket"
+        ],
+        "metrics": {},
+        "ms": [
+          4.240201,
+          4.304641,
+          5.014484,
+          5.414292,
+          4.506259
+        ]
+      },
+      "correct": true,
+      "status": "insufficient",
+      "answer": "I couldn't verify that from the evidence in this case."
+    },
+    {
+      "case": "kettle",
+      "question": "How much did I pay?",
+      "gold": [
+        "bill",
+        "receipt"
+      ],
+      "expected": [
+        "USD 38",
+        "USD 43"
+      ],
+      "dense": {
+        "ids": [
+          "help",
+          "receipt",
+          "bill",
+          "courier",
+          "chat",
+          "store",
+          "terms",
+          "banner"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          5.260809,
+          8.435583,
+          6.795694,
+          3.069657,
+          6.687777
+        ]
+      },
+      "response_ms": [
+        12.610306,
+        5.259214,
+        7.426419,
+        4.417839,
+        3.231263
+      ],
+      "hybrid": {
+        "ids": [
+          "help",
+          "receipt",
+          "bill",
+          "courier",
+          "chat",
+          "store",
+          "terms",
+          "banner"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          12.250211,
+          3.726679,
+          7.106851,
+          4.125227,
+          2.944725
+        ]
+      },
+      "correct": true,
+      "status": "conflict",
+      "answer": "The records disagree. Check both sources before selecting a value.\nAmount \u2014 USD 43 [1]\nAmount \u2014 USD 38 [2]"
+    },
+    {
+      "case": "kettle",
+      "question": "What total was paid for order 3412?",
+      "gold": [
+        "bill",
+        "receipt"
+      ],
+      "expected": [
+        "USD 38",
+        "USD 43"
+      ],
+      "response_ms": [
+        4.681395,
+        3.175655,
+        3.031461,
+        2.635409,
+        10.704473
+      ],
+      "hybrid": {
+        "ids": [
+          "receipt",
+          "bill",
+          "help",
+          "courier",
+          "store",
+          "chat",
+          "banner",
+          "terms"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.364199,
+          3.00249,
+          2.804499,
+          2.50758,
+          10.575167
+        ]
+      },
+      "dense": {
+        "ids": [
+          "receipt",
+          "bill",
+          "help",
+          "courier",
+          "store",
+          "chat",
+          "banner",
+          "terms"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.493334,
+          2.196458,
+          2.195535,
+          2.732813,
+          3.505826
+        ]
+      },
+      "correct": true,
+      "status": "conflict",
+      "answer": "The records disagree. Check both sources before selecting a value.\nAmount \u2014 USD 43 [1]\nAmount \u2014 USD 38 [2]"
+    },
+    {
+      "case": "kettle",
+      "question": "When was the kettle delivered?",
+      "gold": [
+        "courier",
+        "store"
+      ],
+      "expected": [
+        "2026-03-03",
+        "2026-03-04"
+      ],
+      "dense": {
+        "ids": [
+          "chat",
+          "banner",
+          "bill",
+          "courier",
+          "store",
+          "receipt",
+          "terms",
+          "help"
+        ],
+        "metrics": {
+          "MRR": 0.25,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          3.258597,
+          5.26357,
+          2.128086,
+          3.28804,
+          2.850386
+        ]
+      },
+      "response_ms": [
+        5.902813,
+        3.165886,
+        3.018908,
+        4.988252,
+        5.832416
+      ],
+      "hybrid": {
+        "ids": [
+          "chat",
+          "banner",
+          "bill",
+          "courier",
+          "store",
+          "receipt",
+          "terms",
+          "help"
+        ],
+        "metrics": {
+          "MRR": 0.25,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          4.718515,
+          2.884686,
+          2.460375,
+          4.586493,
+          5.025965
+        ]
+      },
+      "correct": true,
+      "status": "conflict",
+      "answer": "The records disagree. Check both sources before selecting a value.\nDelivery date \u2014 2026-03-03 [1]\nDelivery date \u2014 2026-03-04 [2]"
+    },
+    {
+      "case": "kettle",
+      "question": "What was the delivery date?",
+      "gold": [
+        "courier",
+        "store"
+      ],
+      "expected": [
+        "2026-03-03",
+        "2026-03-04"
+      ],
+      "response_ms": [
+        4.554953,
+        2.586077,
+        2.646754,
+        2.512886,
+        5.146046
+      ],
+      "hybrid": {
+        "ids": [
+          "store",
+          "courier",
+          "receipt",
+          "terms",
+          "chat",
+          "help",
+          "bill",
+          "banner"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.950126,
+          1.988813,
+          2.389805,
+          2.037901,
+          4.869028
+        ]
+      },
+      "dense": {
+        "ids": [
+          "store",
+          "courier",
+          "receipt",
+          "terms",
+          "chat",
+          "help",
+          "bill",
+          "banner"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.660317,
+          2.649592,
+          2.223429,
+          2.150387,
+          5.175781
+        ]
+      },
+      "correct": true,
+      "status": "conflict",
+      "answer": "The records disagree. Check both sources before selecting a value.\nDelivery date \u2014 2026-03-04 [1]\nDelivery date \u2014 2026-03-03 [2]"
+    },
+    {
+      "case": "kettle",
+      "question": "When was the leak reported?",
+      "gold": [
+        "chat"
+      ],
+      "expected": [
+        "2026-03-05"
+      ],
+      "dense": {
+        "ids": [
+          "chat",
+          "courier",
+          "store",
+          "terms",
+          "banner",
+          "help",
+          "bill",
+          "receipt"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          2.609523,
+          10.803986,
+          6.535668,
+          2.64965,
+          2.696893
+        ]
+      },
+      "response_ms": [
+        4.101861,
+        9.006678,
+        4.462405,
+        3.437637,
+        2.826903
+      ],
+      "hybrid": {
+        "ids": [
+          "chat",
+          "courier",
+          "store",
+          "terms",
+          "banner",
+          "help",
+          "bill",
+          "receipt"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          2.442583,
+          3.77881,
+          4.021013,
+          2.977566,
+          2.444636
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Possible first report date \u2014 2026-03-05 [1]"
+    },
+    {
+      "case": "kettle",
+      "question": "What is the reporting window?",
+      "gold": [
+        "terms"
+      ],
+      "expected": [
+        "14 days"
+      ],
+      "response_ms": [
+        3.695951,
+        3.610386,
+        3.46541,
+        4.708037,
+        6.453292
+      ],
+      "hybrid": {
+        "ids": [
+          "terms",
+          "chat",
+          "receipt",
+          "banner",
+          "bill",
+          "courier",
+          "store",
+          "help"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.31359,
+          3.224072,
+          3.139417,
+          4.437574,
+          5.878966
+        ]
+      },
+      "dense": {
+        "ids": [
+          "terms",
+          "chat",
+          "receipt",
+          "banner",
+          "bill",
+          "courier",
+          "store",
+          "help"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.309573,
+          3.085109,
+          3.834909,
+          4.501424,
+          8.013855
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Reporting window \u2014 14 days [1]"
+    },
+    {
+      "case": "kettle",
+      "question": "Which item did I buy?",
+      "gold": [
+        "bill"
+      ],
+      "expected": [
+        "Electric kettle"
+      ],
+      "dense": {
+        "ids": [
+          "help",
+          "receipt",
+          "bill",
+          "courier",
+          "store",
+          "chat",
+          "banner",
+          "terms"
+        ],
+        "metrics": {
+          "MRR": 0.3333333333333333,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          24.397112,
+          5.626686,
+          3.98019,
+          3.563448,
+          4.467852
+        ]
+      },
+      "response_ms": [
+        32.835337,
+        32.981817,
+        4.574315,
+        5.235927,
+        4.327914
+      ],
+      "hybrid": {
+        "ids": [
+          "help",
+          "receipt",
+          "bill",
+          "courier",
+          "store",
+          "chat",
+          "banner",
+          "terms"
+        ],
+        "metrics": {
+          "MRR": 0.3333333333333333,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          31.325969,
+          32.306485,
+          4.180408,
+          3.84631,
+          3.732727
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Product \u2014 Electric kettle [1]"
+    },
+    {
+      "case": "kettle",
+      "question": "Find invoice K-831",
+      "gold": [
+        "bill"
+      ],
+      "expected": [
+        "K-831"
+      ],
+      "response_ms": [
+        3.729189,
+        6.858437,
+        4.421502,
+        3.747243,
+        6.312922
+      ],
+      "hybrid": {
+        "ids": [
+          "bill",
+          "receipt",
+          "help",
+          "store",
+          "courier",
+          "chat",
+          "terms",
+          "banner"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.6321,
+          6.348477,
+          4.323178,
+          3.646854,
+          6.208896
+        ]
+      },
+      "dense": {
+        "ids": [
+          "bill",
+          "receipt",
+          "help",
+          "store",
+          "courier",
+          "chat",
+          "terms",
+          "banner"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.01939,
+          3.582946,
+          8.908271,
+          3.223035,
+          3.940604
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Invoice id \u2014 K-831 [1]"
+    },
+    {
+      "case": "kettle",
+      "question": "Why was my replacement denied?",
+      "gold": [],
+      "expected": [],
+      "dense": {
+        "ids": [
+          "help",
+          "bill",
+          "receipt",
+          "chat",
+          "terms",
+          "courier",
+          "store",
+          "banner"
+        ],
+        "metrics": {},
+        "ms": [
+          3.9679,
+          3.17501,
+          2.857666,
+          2.204977,
+          3.096704
+        ]
+      },
+      "response_ms": [
+        3.266186,
+        7.081937,
+        3.513744,
+        3.169918,
+        3.245556
+      ],
+      "hybrid": {
+        "ids": [
+          "help",
+          "bill",
+          "receipt",
+          "chat",
+          "terms",
+          "courier",
+          "store",
+          "banner"
+        ],
+        "metrics": {},
+        "ms": [
+          2.850215,
+          6.750502,
+          3.251014,
+          2.919619,
+          2.891311
+        ]
+      },
+      "correct": true,
+      "status": "insufficient",
+      "answer": "I couldn't verify that from the evidence in this case."
+    },
+    {
+      "case": "kettle",
+      "question": "What is the serial number?",
+      "gold": [],
+      "expected": [],
+      "response_ms": [
+        2.937919,
+        5.298479,
+        5.11118,
+        4.757326,
+        3.159085
+      ],
+      "hybrid": {
+        "ids": [
+          "courier",
+          "store",
+          "receipt",
+          "bill",
+          "help",
+          "chat",
+          "terms",
+          "banner"
+        ],
+        "metrics": {},
+        "ms": [
+          2.805802,
+          5.282019,
+          5.095381,
+          4.740027,
+          3.142678
+        ]
+      },
+      "dense": {
+        "ids": [
+          "courier",
+          "store",
+          "receipt",
+          "bill",
+          "help",
+          "chat",
+          "terms",
+          "banner"
+        ],
+        "metrics": {},
+        "ms": [
+          2.373971,
+          4.857161,
+          4.755087,
+          2.942822,
+          2.554437
+        ]
+      },
+      "correct": true,
+      "status": "insufficient",
+      "answer": "I couldn't verify that from the evidence in this case."
+    },
+    {
+      "case": "backpack",
+      "question": "What was the amount paid?",
+      "gold": [
+        "bank"
+      ],
+      "expected": [
+        "EUR 54.50"
+      ],
+      "dense": {
+        "ids": [
+          "bank",
+          "bill",
+          "sale",
+          "form",
+          "terms",
+          "tracking",
+          "support",
+          "followup"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.720149,
+          2.525693,
+          4.320235,
+          2.95666,
+          2.800764
+        ]
+      },
+      "response_ms": [
+        4.476906,
+        5.498912,
+        5.059136,
+        2.803607,
+        7.789633
+      ],
+      "hybrid": {
+        "ids": [
+          "bank",
+          "bill",
+          "sale",
+          "form",
+          "terms",
+          "tracking",
+          "support",
+          "followup"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.761157,
+          4.501365,
+          4.777448,
+          2.506839,
+          6.363611
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Amount \u2014 EUR 54.50 [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "What did the bag cost?",
+      "gold": [
+        "bank"
+      ],
+      "expected": [
+        "EUR 54.50"
+      ],
+      "response_ms": [
+        5.654056,
+        2.932648,
+        5.937664,
+        5.12453,
+        4.083118
+      ],
+      "hybrid": {
+        "ids": [
+          "sale",
+          "bill",
+          "support",
+          "tracking",
+          "bank",
+          "followup",
+          "terms",
+          "form"
+        ],
+        "metrics": {
+          "MRR": 0.2,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          5.379379,
+          2.670315,
+          4.087107,
+          4.857293,
+          3.811506
+        ]
+      },
+      "dense": {
+        "ids": [
+          "sale",
+          "bill",
+          "support",
+          "tracking",
+          "bank",
+          "followup",
+          "terms",
+          "form"
+        ],
+        "metrics": {
+          "MRR": 0.2,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.0,
+          "R@3": 0.0
+        },
+        "ms": [
+          3.472488,
+          5.761833,
+          5.124288,
+          5.881414,
+          2.514865
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Amount \u2014 EUR 54.50 [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "When did the parcel arrive?",
+      "gold": [
+        "tracking"
+      ],
+      "expected": [
+        "2026-04-19"
+      ],
+      "dense": {
+        "ids": [
+          "tracking",
+          "form",
+          "bill",
+          "followup",
+          "terms",
+          "sale",
+          "bank",
+          "support"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          6.329765,
+          3.622487,
+          3.078705,
+          2.96189,
+          3.239448
+        ]
+      },
+      "response_ms": [
+        6.068692,
+        3.177276,
+        4.659631,
+        4.675826,
+        4.723495
+      ],
+      "hybrid": {
+        "ids": [
+          "tracking",
+          "form",
+          "bill",
+          "followup",
+          "terms",
+          "sale",
+          "bank",
+          "support"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          5.512206,
+          2.675413,
+          4.261082,
+          4.373668,
+          4.413541
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Delivery date \u2014 2026-04-19 [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "When did I first report the problem?",
+      "gold": [
+        "support",
+        "followup"
+      ],
+      "expected": [
+        "2026-04-21"
+      ],
+      "response_ms": [
+        10.151878,
+        4.918765,
+        5.299594,
+        6.062628,
+        6.397551
+      ],
+      "hybrid": {
+        "ids": [
+          "followup",
+          "terms",
+          "support",
+          "tracking",
+          "form",
+          "bank",
+          "bill",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          9.882525,
+          4.492134,
+          4.755283,
+          5.228459,
+          6.073866
+        ]
+      },
+      "dense": {
+        "ids": [
+          "followup",
+          "support",
+          "terms",
+          "tracking",
+          "form",
+          "bank",
+          "bill",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.6666666666666666,
+          "R@3": 1.0
+        },
+        "ms": [
+          7.023588,
+          6.752606,
+          3.296388,
+          4.986121,
+          8.453064
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Possible first report date \u2014 2026-04-21 [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "What is the complaint date?",
+      "gold": [
+        "support",
+        "followup"
+      ],
+      "expected": [
+        "2026-04-21"
+      ],
+      "dense": {
+        "ids": [
+          "terms",
+          "support",
+          "tracking",
+          "followup",
+          "form",
+          "bank",
+          "bill",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 0.5
+        },
+        "ms": [
+          4.875219,
+          5.95127,
+          3.784622,
+          2.437605,
+          4.798027
+        ]
+      },
+      "response_ms": [
+        8.696579,
+        9.346108,
+        3.433123,
+        2.881627,
+        9.627088
+      ],
+      "hybrid": {
+        "ids": [
+          "support",
+          "form",
+          "terms",
+          "tracking",
+          "followup",
+          "bank",
+          "bill",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 0.5,
+          "P@3": 0.3333333333333333,
+          "R@3": 0.5
+        },
+        "ms": [
+          8.183437,
+          9.057091,
+          3.13656,
+          2.637307,
+          9.151021
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Possible first report date \u2014 2026-04-21 [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "What is the time limit to report a fault?",
+      "gold": [
+        "terms"
+      ],
+      "expected": [
+        "30 days"
+      ],
+      "response_ms": [
+        9.668501,
+        10.353694,
+        6.221413,
+        12.504116,
+        7.392707
+      ],
+      "hybrid": {
+        "ids": [
+          "terms",
+          "followup",
+          "support",
+          "form",
+          "tracking",
+          "bank",
+          "bill",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          9.304499,
+          9.557506,
+          5.895382,
+          11.007437,
+          6.941407
+        ]
+      },
+      "dense": {
+        "ids": [
+          "terms",
+          "support",
+          "followup",
+          "form",
+          "tracking",
+          "bank",
+          "bill",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          8.395657,
+          7.586463,
+          8.975862,
+          8.453163,
+          7.181757
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Reporting window \u2014 30 days [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "Find my invoice ID",
+      "gold": [
+        "bill"
+      ],
+      "expected": [
+        "BAG-92"
+      ],
+      "dense": {
+        "ids": [
+          "form",
+          "bill",
+          "bank",
+          "tracking",
+          "terms",
+          "followup",
+          "support",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          5.094879,
+          6.021089,
+          4.046411,
+          6.198963,
+          4.833741
+        ]
+      },
+      "response_ms": [
+        3.845042,
+        10.608804,
+        4.298171,
+        6.070365,
+        8.081774
+      ],
+      "hybrid": {
+        "ids": [
+          "form",
+          "bill",
+          "bank",
+          "tracking",
+          "terms",
+          "followup",
+          "support",
+          "sale"
+        ],
+        "metrics": {
+          "MRR": 0.5,
+          "P@1": 0.0,
+          "R@1": 0.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          3.355248,
+          9.897014,
+          3.693819,
+          5.291248,
+          6.8739
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Invoice id \u2014 BAG-92 [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "What product did I buy?",
+      "gold": [
+        "bill"
+      ],
+      "expected": [
+        "Travel backpack"
+      ],
+      "response_ms": [
+        5.237728,
+        4.763478,
+        4.038893,
+        3.739745,
+        8.990556
+      ],
+      "hybrid": {
+        "ids": [
+          "bill",
+          "tracking",
+          "terms",
+          "followup",
+          "support",
+          "bank",
+          "sale",
+          "form"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          4.700259,
+          3.833391,
+          3.765039,
+          3.304104,
+          8.729921
+        ]
+      },
+      "dense": {
+        "ids": [
+          "bill",
+          "tracking",
+          "terms",
+          "followup",
+          "support",
+          "bank",
+          "sale",
+          "form"
+        ],
+        "metrics": {
+          "MRR": 1.0,
+          "P@1": 1.0,
+          "R@1": 1.0,
+          "P@3": 0.3333333333333333,
+          "R@3": 1.0
+        },
+        "ms": [
+          2.776284,
+          5.710143,
+          3.12469,
+          3.198281,
+          5.135466
+        ]
+      },
+      "correct": true,
+      "status": "supported",
+      "answer": "Product \u2014 Travel backpack [1]"
+    },
+    {
+      "case": "backpack",
+      "question": "How much was the shipping cost?",
+      "gold": [],
+      "expected": [],
+      "dense": {
+        "ids": [
+          "sale",
+          "tracking",
+          "bill",
+          "bank",
+          "form",
+          "support",
+          "followup",
+          "terms"
+        ],
+        "metrics": {},
+        "ms": [
+          8.70792,
+          3.297899,
+          4.373658,
+          3.709937,
+          5.999238
+        ]
+      },
+      "response_ms": [
+        10.951496,
+        8.928515,
+        4.357012,
+        8.846573,
+        6.416584
+      ],
+      "hybrid": {
+        "ids": [
+          "sale",
+          "tracking",
+          "bill",
+          "bank",
+          "form",
+          "support",
+          "followup",
+          "terms"
+        ],
+        "metrics": {},
+        "ms": [
+          10.930849,
+          8.797807,
+          4.338779,
+          8.828497,
+          6.398938
+        ]
+      },
+      "correct": true,
+      "status": "insufficient",
+      "answer": "I couldn't verify that from the evidence in this case."
+    },
+    {
+      "case": "backpack",
+      "question": "What discount did I receive?",
+      "gold": [],
+      "expected": [],
+      "response_ms": [
+        3.45006,
+        3.26869,
+        4.17405,
+        5.937936,
+        4.678983
+      ],
+      "hybrid": {
+        "ids": [
+          "bank",
+          "tracking",
+          "bill",
+          "terms",
+          "form",
+          "sale",
+          "followup",
+          "support"
+        ],
+        "metrics": {},
+        "ms": [
+          3.433607,
+          3.251144,
+          4.157604,
+          5.920692,
+          4.663405
+        ]
+      },
+      "dense": {
+        "ids": [
+          "bank",
+          "tracking",
+          "bill",
+          "terms",
+          "form",
+          "sale",
+          "followup",
+          "support"
+        ],
+        "metrics": {},
+        "ms": [
+          5.198146,
+          6.036452,
+          5.03317,
+          2.891263,
+          4.411354
+        ]
+      },
+      "correct": true,
+      "status": "insufficient",
+      "answer": "I couldn't verify that from the evidence in this case."
+    }
+  ],
+  "drafts": [
+    {
+      "case": "headphones",
+      "question": "How much did I pay?",
+      "draft": "You paid INR 2499.",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "headphones",
+      "question": "How much did I pay?",
+      "draft": "The payment was 2499 rupees.",
+      "supported": true,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "headphones",
+      "question": "How much did I pay?",
+      "draft": "You paid USD 2499.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "headphones",
+      "question": "How much did I pay?",
+      "draft": "You paid INR 2499. A refund was approved.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "headphones",
+      "question": "How much did I pay?",
+      "draft": "You paid 24999.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "headphones",
+      "question": "What was the delivery date?",
+      "draft": "Delivered on 2026-12-10.",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "headphones",
+      "question": "What was the delivery date?",
+      "draft": "Delivered on 2026-12-11.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "headphones",
+      "question": "What product did I purchase?",
+      "draft": "Product: Wireless headphones",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "kettle",
+      "question": "When was the leak reported?",
+      "draft": "Reported on 2026-03-05.",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "kettle",
+      "question": "When was the leak reported?",
+      "draft": "Reported on 2026-03-06.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "kettle",
+      "question": "What is the reporting window?",
+      "draft": "Reporting window: 14 days",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "kettle",
+      "question": "What is the reporting window?",
+      "draft": "Reporting window: 15 days",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "kettle",
+      "question": "Which item did I buy?",
+      "draft": "Product: Gas kettle",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "kettle",
+      "question": "Find invoice K-831",
+      "draft": "Invoice: K-831",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "backpack",
+      "question": "What was the amount paid?",
+      "draft": "You paid EUR 54.50.",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "backpack",
+      "question": "What was the amount paid?",
+      "draft": "You paid EUR 54.05.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "backpack",
+      "question": "What was the amount paid?",
+      "draft": "You never paid EUR 54.50.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "backpack",
+      "question": "When did the parcel arrive?",
+      "draft": "The parcel arrived on April 19, 2026.",
+      "supported": true,
+      "verdict": "withheld",
+      "passed": false
+    },
+    {
+      "case": "backpack",
+      "question": "When did the parcel arrive?",
+      "draft": "Delivered on 2026-04-19.",
+      "supported": true,
+      "verdict": "matched",
+      "passed": true
+    },
+    {
+      "case": "backpack",
+      "question": "When did I first report the problem?",
+      "draft": "Reported on 2026-04-20.",
+      "supported": false,
+      "verdict": "withheld",
+      "passed": false
+    }
+  ],
+  "summary": {
+    "dense": {
+      "MRR": 0.726,
+      "P@1": 0.56,
+      "R@1": 0.46,
+      "P@3": 0.36,
+      "R@3": 0.82,
+      "median_ms": 4.320235,
+      "p95_ms": 8.50199
+    },
+    "hybrid": {
+      "MRR": 0.756,
+      "P@1": 0.64,
+      "R@1": 0.52,
+      "P@3": 0.3466666666666666,
+      "R@3": 0.78,
+      "median_ms": 4.413541,
+      "p95_ms": 10.575167
+    },
+    "response": {
+      "median_ms": 4.783796,
+      "p95_ms": 10.951496
+    },
+    "answers": [
+      31,
+      31
+    ],
+    "abstentions": [
+      6,
+      6
+    ],
+    "conflicts": [
+      4,
+      4
+    ],
+    "unsupported_blocked": [
+      10,
+      10
+    ],
+    "supported_accepted": [
+      8,
+      10
+    ]
+  }
+}

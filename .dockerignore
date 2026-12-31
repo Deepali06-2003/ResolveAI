@@ -1,0 +1,16 @@
+**
+!requirements.txt
+!app.py
+!setup_model.py
+!setup_nli.py
+!index.html
+!benchmark.py
+!benchmark_cases.json
+!backend/
+!backend/**
+!tests/
+!tests/**
+!samples/
+!samples/**
+**/__pycache__/
+**/*.pyc

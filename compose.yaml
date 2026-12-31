@@ -1,0 +1,22 @@
+services:
+  api:
+    build: .
+    pull_policy: build
+    image: resolveai:phase20
+    ports:
+      - "127.0.0.1:${RESOLVE_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: "host=db port=5432 dbname=resolve user=resolve"
+      PGPASSWORD: "${POSTGRES_PASSWORD:?Run python3 stack.py up}"
+      RESOLVE_JWT_SECRET: "${RESOLVE_JWT_SECRET:-}"
+    init: true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=9)"]
+      interval: 15s
+      timeout: 12s
+      retries: 5
+      start_period: 30s

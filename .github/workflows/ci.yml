@@ -1,0 +1,35 @@
+name: ResolveAI container checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start an isolated stack
+        run: python3 stack.py up --fresh
+      - name: Check HTTP readiness
+        run: curl --fail --silent --show-error http://127.0.0.1:8000/ready
+      - name: Run integration and unit tests
+        run: python3 stack.py test --fresh
+      - name: Measure retrieval
+        run: python3 stack.py benchmark --fresh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark
+          path: results/
+          if-no-files-found: error
+      - name: Export tested image on manual runs
+        if: github.event_name == 'workflow_dispatch'
+        run: docker save resolveai:phase20 | gzip > resolveai-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: resolveai-image
+          path: resolveai-image.tar.gz
+          retention-days: 3
+      - name: Stop isolated services
+        if: always()
+        run: python3 stack.py down --fresh

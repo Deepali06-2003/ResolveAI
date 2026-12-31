@@ -1,0 +1,20 @@
+services:
+  api:
+    depends_on:
+      db:
+        condition: service_healthy
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: resolve
+      POSTGRES_DB: resolve
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Missing database password}"
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD","pg_isready","-U","resolve","-d","resolve"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  data:

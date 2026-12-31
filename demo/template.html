@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResolveAI · A disputed deadline</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#142d40;font:16px/1.55 system-ui}main{max-width:1080px;margin:auto;padding:0 4% 6%}header,.line{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding:24px 0;border-bottom:1px solid #cbd8dd}strong{font-size:24px;letter-spacing:-1px}strong span,small{color:#087365}small{font-weight:700;letter-spacing:1.6px;font-size:12px}h1{font-size:clamp(34px,5vw,57px);line-height:1.12;letter-spacing:-2px;margin:30px 0 14px}h2{margin:8px 0;font-size:25px;letter-spacing:-.6px}p{margin:8px 0 18px}article{display:grid;grid-template-columns:1.06fr 1fr;gap:16px;margin:26px 0 36px}section,aside,figure{border-radius:18px;padding:26px;border:1px solid #dae3e6;background:white;min-width:0}aside{background:#102d41;color:white}aside small{color:#94e8cd}input[type=range]{width:100%;accent-color:#077468;margin:16px 0 0}output{font-weight:700}button,a{display:inline-block;background:#e1f1ed;color:#09584e;font:600 14px system-ui;padding:10px 14px;border:0;border-radius:9px;text-decoration:none;cursor:pointer}button[aria-pressed=true],a{background:#0a7065;color:white}label{display:block;margin:20px 0 12px}input{accent-color:#087366}nav{display:flex;gap:6px;flex-wrap:wrap}figure{margin:15px 0}img{display:block;max-width:100%;margin:auto}figcaption{margin-bottom:16px}#track{height:10px;border-radius:10px;background:#456173;position:relative;margin:30px 0 10px}#window{height:100%;background:#6ce0b9;border-radius:10px}#pin{position:absolute;height:20px;width:20px;top:-5px;background:white;border:4px solid #088a72;border-radius:50%;transform:translateX(-50%)}.muted{font-size:14px;color:#50636d}aside .line{font-size:13px;color:#c4dce5}#summary{margin-top:18px}footer{font-size:14px;color:#46606c}@media(max-width:720px){article{grid-template-columns:1fr}section,aside,figure{padding:18px}}
+</style>
+<main>
+<header><strong>Resolve<span>AI</span></strong><small>OFFLINE DEMO &nbsp; / &nbsp; ORDER 1024</small></header>
+<h1>Was the complaint really late?</h1>
+<p>A seller refused a replacement for damaged headphones. The invoice gives the buyer seven days to report damage. Change the dates to test the seller’s explanation.</p>
+<article><section>
+<small>01 &nbsp; / &nbsp; CHECK THE RECORDS</small>
+<h2>Delivered 10 December 2026</h2>
+<div class="line"><label for="day">First complaint</label><output id="date" for="day"></output></div>
+<input type="range" min="0" max="12" value="2" id="day">
+<div class="line muted"><span>10 Dec</span><span>22 Dec</span></div>
+<label><input id="count" type="checkbox"> Count delivery as day one</label>
+<button id="reset">Restore original dates</button>
+</section><aside aria-live="polite"><small>02 &nbsp; / &nbsp; TIMING FINDING</small><h2 id="result"></h2>
+<div id="track"><div id="window"></div><i id="pin"></i></div>
+<div class="line"><span>10 Dec</span><span id="limit"></span><span>22 Dec</span></div>
+<p id="summary"></p><p id="action"></p></aside></article>
+<div class="line"><h2>Inside the original case</h2><a download="ResolveAI-Example.pdf" href="data:application/pdf;base64,{{pdf}}">Download original report</a></div>
+<p class="muted">Screenshots and PDF from the original fictional case. Only the timing example above changes.</p>
+<nav id="tabs"></nav><figure><figcaption id="caption"></figcaption><img id="screen" alt=""></figure>
+<footer>Built with FastAPI, PostgreSQL, pgvector and LangGraph. This offline walkthrough uses precomputed outputs from the timing rules. The full app handles OCR, retrieval, saved reviews and approval.</footer>
+</main>
+<script>
+const by=id=>document.getElementById(id),demo={{data}},shots={{shots}};
+function render(){
+ const n=Number(by('day').value),c=Number(by('count').checked),r=demo[c][n];
+ by('date').textContent=(10+n)+' December';
+ by('result').textContent=r.status;
+ by('limit').textContent='Deadline '+(17-c)+' Dec';
+ by('window').style.width=(7-c)*100/12+'%';
+ by('pin').style.left=n*100/12+'%';
+ by('summary').textContent='The report falls '+(n<=7-c?'within':'outside')+' the window, '+n+' day'+(n===1?'':'s')+' after delivery.';
+ by('action').textContent=n<=7-c?'Ask the seller to explain the refusal and confirm which policy applied.':'Check for an earlier support message before disputing the decision.';
+}
+by('day').oninput=by('count').onchange=render;
+by('reset').onclick=()=>{by('day').value=2;by('count').checked=false;render()};render();
+for(const [title,caption,src] of shots){
+ const b=document.createElement('button');b.textContent=title;by('tabs').append(b);
+ b.onclick=()=>{for(const el of by('tabs').children)el.setAttribute('aria-pressed',el===b);
+ by('caption').textContent=caption;by('screen').src=src;by('screen').alt=title+' screenshot'};
+}
+by('tabs').firstChild.click();
+</script></html>

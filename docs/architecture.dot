@@ -1,0 +1,22 @@
+digraph {
+graph [bgcolor="#f4f7fa",pad=.32,nodesep=.45,ranksep=.54]
+node [shape=box,style="rounded,filled",fillcolor="white",color="#cad8e2",fontname="Helvetica",fontcolor="#183449",margin=".22,.16"]
+edge [color="#59808a",arrowsize=.7,fontname="Helvetica",fontsize=10]
+ui [label="Browser workspace\nCases, review and feedback",fillcolor="#13283e",fontcolor="white"]
+api [label="FastAPI\nRequest limits, sessions and ownership"]
+ocr [label="Evidence ingestion\nPyMuPDF, Pillow and Tesseract"]
+rank [label="Retrieval\nMiniLM, BM25 and rank fusion"]
+graphflow [label="LangGraph review\nAudit, checklist and strategy",fillcolor="#dcf5ee"]
+db [label="PostgreSQL + pgvector\nEvidence, vectors, revisions, metrics and checkpoints",fillcolor="#13283e",fontcolor="white"]
+human [label="Human approval\nCheck current evidence and choose a plan",fillcolor="#dcf5ee"]
+export [label="Local downloads\nLetter, escalation email and PDF"]
+ui -> api
+api -> {ocr graphflow rank}
+graphflow -> rank [constraint=false,label=" ask "]
+ocr -> db
+rank -> db [dir=both]
+graphflow -> db [dir=both]
+graphflow -> human [label=" pause "]
+human -> export [label=" confirm "]
+db -> export [label=" check revision "]
+}

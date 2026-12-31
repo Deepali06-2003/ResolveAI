@@ -1,0 +1,28 @@
+digraph {
+rankdir=LR
+graph [pad=.4, bgcolor="#f3f5f4", label="ResolveAI   /   Accounts and case history",labelloc=t,fontname="Helvetica Bold",fontsize=20,fontcolor="#133c39",nodesep=.8]
+node [shape=record,style=filled,fillcolor="white",fontname="Helvetica",color="#13665a",margin=".25,.16"]
+cases [label="{cases|id   UUID   PK\lowner_id   UUID   FK (nullable)\lcreated_at   TIMESTAMPTZ\l}"]
+reviews [label="{reviews|case_id   UUID   PK, FK\lrevision   INTEGER   PK\lcreated_at   TIMESTAMPTZ\ldelivery   DATE\lcomplaint   DATE\ldays   INTEGER\lcount_delivery   BOOLEAN\lreason   TEXT\lresult   JSONB\lrule_version   TEXT\l}"]
+accounts [label="{accounts|id   UUID   PK\lusername   UNIQUE\lpassword_hash\lcreated_at\l}"]
+sessions [label="{sessions|id   UUID   PK\laccount_id   UUID   FK\lexpires_at\l}"]
+accounts -> sessions [label=" 0..many "]
+accounts -> cases [label=" 0..many "]
+evidence [label="{evidence|id   UUID   PK\lcase_id   UUID   FK\lfilename, kind, digest\loriginal   BYTEA\lpages   JSONB\lcreated_at\l}"]
+cases -> evidence [label=" 0..many "]
+snapshots [label="{field_snapshots|id   BIGINT   PK\lcase_id   UUID   FK\ldata   JSONB\lcreated_at\l}"]
+cases -> snapshots [label=" 0..many "]
+passages [label="{passages|evidence_id   UUID   FK\lpage_number, position\lpassage, method, model\lembedding   VECTOR(384)\l}"]
+evidence -> passages [label=" 0..many "]
+runs [label="{case_workflows|id   UUID   PK\lcase_id   UUID   FK\lowner_id   UUID   FK\lcreated_at\l}"]
+cases -> runs [label=" 0..many "]
+accounts -> runs
+checkpoint [label="{LangGraph checkpoints|thread_id\lcheckpoint_id\lstate and writes\l}"]
+runs -> checkpoint [label=" thread key " style=dashed]
+cases -> reviews [label="   one to many   ",fontname="Helvetica",color="#13665a"]
+evaluations [label="{evaluations|id BIGSERIAL PK\lcase_id, owner_id FK\lrun_id UUID FK UNIQUE nullable\loperation, outcome, elapsed_ms\lpassages, verdict, strategy\lrating, rated_at, recorded_at\l}"]
+cases -> evaluations
+accounts -> evaluations
+runs -> evaluations [label=" 0..1 "]
+setup [label="{setup_history|task TEXT PK\lcompleted_at\l}"]
+}

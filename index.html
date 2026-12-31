@@ -1,0 +1,1083 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResolveAI | Case review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#183433;font:16px/1.55 system-ui}
+main{max-width:1040px;margin:auto;padding:4%}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cad8d3;padding-bottom:16px}
+strong{font-size:23px}small{font-size:12px;letter-spacing:1px;font-weight:700;color:#267064}
+h1{font:normal clamp(32px,5vw,48px) Georgia;margin:34px 0 8px}p{margin:8px 0 20px}
+article{display:grid;grid-template-columns:1fr 1fr;gap:22px}form,section{background:white;border:1px solid #dae1df;border-radius:16px;padding:25px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}textarea,input,select,button{font:inherit;padding:10px;border-radius:7px;border:1px solid #bacbc6;background:white;color:inherit}
+textarea,input:not([type=checkbox]),select{width:100%;margin-top:5px}button{background:#13665a;color:white;cursor:pointer;border:none;padding:11px 18px}
+section{background:#133c39;color:white}section small{color:#9edfc5}h2{line-height:1.2}#draft{white-space:pre-wrap;color:#cdf2e6}
+section button{background:#d3f7d9;color:#153d36}footer{margin-top:16px;font-size:14px}
+@media(max-width:720px){article{grid-template-columns:1fr}}@media print{button{display:none}section,section small,#draft{color:black;background:white}article{display:block}}
+.controls{display:flex;gap:16px;flex-wrap:wrap}.controls label{flex:1;min-width:220px}.controls select{max-width:100%}
+#save{margin:8px 0;background:#d7efe6;color:#124535}#notice{display:block;font-size:14px}button:disabled{opacity:.5}
+@media print{.controls,#notice{display:none}}#evidence{background:white;border-radius:16px;padding:24px;margin-top:22px;border:1px solid #dae1df}
+#attach{border:none;padding:0}details{padding:16px 0;border-top:1px solid #dae1df;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:650;margin-bottom:12px}pre{font:15px/1.6 system-ui;white-space:pre-wrap;max-height:320px;overflow:auto;background:#f3f5f4;padding:15px}
+@media print{#evidence{display:none}}#structured{margin-top:24px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}#grid>div{background:#f3f6f5;padding:14px;border-radius:10px;overflow-wrap:anywhere}
+#grid details{font-size:14px;padding:8px 0;border:none}#grid summary{margin:0}
+#grid button{background:white;color:#13665a;border:1px solid #13665a;max-width:100%;overflow-wrap:anywhere}
+#fieldForm button,#actions button{margin:10px 4px 0 0}#fieldMsg{margin:8px 0}#structured p{font-size:14px}
+@media print{#structured{display:none}}#searchForm{margin-top:18px;background:#f1f7f5}
+#searchForm h2{margin:6px 0}#searchForm p{font-size:14px}
+#hits>div{background:white;border:1px solid #d4e4df;border-radius:12px;padding:16px;margin-top:12px;overflow-wrap:anywhere}
+#hits h3{font-size:16px;margin:6px 0}#hits p{white-space:pre-wrap;max-height:250px;overflow:auto}
+#hits button{padding:6px 10px;color:#13665a;border:1px solid #13665a;background:white}
+#searchForm .controls{align-items:center}#searchForm label:first-child{flex:4}
+#searchForm label:last-child{min-width:90px}
+#reply{margin:18px 0;padding:18px;border-left:4px solid #257263;background:white;overflow-wrap:anywhere}
+#reply p{white-space:pre-wrap;font-size:17px;margin:6px 0}
+#reply[data-state=conflict]{border-color:#ac6a1b}#modelNote{font-size:14px}
+#auditBox{margin:20px 0;background:#f5f5ee;border-radius:14px;padding:20px}#auditRows>div{margin:12px 0;background:white;border-left:4px solid #589185;border-radius:5px;padding:15px;overflow-wrap:anywhere}
+#auditRows>div[data-state=conflict]{border-color:#bc5337}#auditRows>div[data-state=prediction]{border-color:#7063ab}#auditRows>div[data-state=review]{border-color:#cc9e49}
+#auditRows details{padding:6px 0}#auditRows summary{margin:0;font-size:14px}#auditRows h3{margin-bottom:6px}
+#auditBox button{margin:4px 0}#auditBox p{font-size:15px;margin:6px 0 14px}
+#coverageBox{margin:22px 0;padding:20px;border-radius:14px;background:#eef4f2}#coverageBox p,#coverageBox li{font-size:14px}#coverageBox button{margin:3px 0}
+.orderCard{background:white;padding:20px;margin-top:15px;border-radius:12px;overflow-wrap:anywhere}
+.orderCard progress{display:block;width:100%;height:15px;accent-color:#167863;margin:8px 0 16px}
+.orderCard h3{margin:4px 0}.orderCard h4{margin-bottom:6px}.orderCard ol{margin-top:6px}
+.attention{background:#fff1d6;color:#80400e;border-radius:6px;padding:12px}
+.evidenceLine{padding:12px 0;border-top:1px solid #e1eae7}.evidenceLine span{display:inline-block;margin-left:14px;color:#216452;font-size:14px}
+.evidenceLine[data-state=missing] span,.evidenceLine[data-state=partial] span{color:#91441a}
+#coverageBox details{border:none;padding:6px 0;font-size:14px}
+#coverageBox summary{margin:0}#coverageBox details button{color:#166051;background:#edf4f2;max-width:100%;overflow-wrap:anywhere}
+#coverageBox p{margin:6px 0 12px}
+#flow{border:1px solid #cad8d3;border-radius:14px;margin:20px 0;padding:22px;background:#f4faf8}
+#flow h2,#flow h3{margin:8px 0}#flow p,#flow li{font-size:15px;margin:6px 0 12px;white-space:pre-wrap}
+#plan:not(:empty){background:white;border-radius:12px;padding:18px;overflow-wrap:anywhere}
+#flow button{margin:4px 6px 4px 0;max-width:100%;overflow-wrap:anywhere}
+#flow details{padding:10px 0}#flow summary{margin:0}
+#plan button,#returnPlan,#reloadFlow,#downloadPlan{background:white;color:#125948;border:1px solid #aac9c1}
+#flowControls{margin-top:14px}#flow[inert]{opacity:.72}
+textarea{resize:vertical}#validation details{background:white;padding:10px;margin:8px 0;border-radius:8px;overflow-wrap:anywhere}#validation summary{cursor:pointer}#validation blockquote{margin:10px;border-left:3px solid #288775;padding-left:12px}[hidden]{display:none!important}
+body{background:#f4f6fa;color:#172941;font:15px/1.55 system-ui}
+main{max-width:1220px;padding:32px 4%}header{padding-bottom:20px;gap:15px}header small{margin-left:auto}
+.wordmark{display:flex;align-items:center;gap:10px;letter-spacing:-.8px;font-weight:750}
+.wordmark:before{content:"";height:28px;width:28px;background:linear-gradient(135deg,#15b49e 49%,transparent 50%),linear-gradient(315deg,#18786f 43%,transparent 44%);border-radius:8px}
+h1{font:700 clamp(26px,3vw,35px)/1.15 system-ui;letter-spacing:-1.2px;margin:8px 0 10px}
+h2{font-size:18px;letter-spacing:-.4px}button{font-size:14px;background:#116b60;transition:filter .15s}
+button:hover{filter:brightness(1.13)}button:focus-visible,input:focus-visible{outline:3px solid #de9934;outline-offset:2px}
+#auth{padding:36px;box-shadow:0 15px 50px #142c4610}
+body:not(.signed){min-height:100vh;background:radial-gradient(ellipse at top left,#c2eadf,transparent 55%),#f4f6fa}
+#sidebar{position:fixed;inset:0 auto 0 0;width:210px;background:#13283e;padding:30px 15px;color:white;display:flex;flex-direction:column;gap:5px}
+#sidebar strong{padding:0 10px 28px}#sidebar button{text-align:left;background:none;color:#bdd0e1;font-weight:500;display:flex;align-items:center;gap:12px;padding:12px}
+#sidebar button.active,#sidebar button:hover{background:#24455a;color:white}#sidebar svg{width:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+#sidebar small{margin:auto 10px 0;color:#9ed5ce}
+.signed main{margin-left:210px;max-width:1500px;padding-top:16px}
+.signed header strong{display:none}#logout,#resetFilter{color:#28554f;background:white;border:1px solid #cedadf}
+#topline,.rowFlex{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#topline{margin:24px 0}#topline p,#home p{margin:4px 0;color:#596b80;font-size:14px}
+#stats,.plots{display:grid;gap:16px;margin-bottom:18px;grid-template-columns:repeat(4,1fr)}
+.plots{grid-template-columns:1.35fr 1fr}
+.panel,#stats>div{background:white;border:1px solid #dce4ed;border-radius:14px;padding:22px;min-width:0}
+.panel h2{margin:0 0 14px}#stats span{display:block;font-size:32px;font-weight:650;letter-spacing:-1px}#stats small{letter-spacing:.6px}
+.bar,.caseRow{display:grid;width:100%;background:transparent;color:inherit;align-items:center;text-align:left;padding:11px 4px;gap:12px;border-radius:6px}
+.bar{grid-template-columns:1.4fr 1fr 22px;font-size:13px}.bar i{height:9px;background:#edf2f7;border-radius:8px}.bar b{display:block;height:100%;border-radius:8px}
+.bar:hover,.caseRow:hover,.bar[aria-pressed=true]{background:#edf7f6}
+.caseRow{grid-template-columns:1fr 2fr 1fr 1fr 20px;border-top:1px solid #e6ebf0;border-radius:0;padding:16px 4px}
+.caseRow span:nth-child(2){color:#13665a;font-weight:600}
+#ring{width:124px;height:124px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+#ring span{width:94px;height:94px;background:white;display:grid;place-items:center;border-radius:50%;font-size:23px;font-weight:bold}
+#fileChart{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:24px 0 12px}
+#fileChart button{display:block;background:#edf6f5;color:#174e4b;margin:5px 0}
+#lookup{max-width:320px;margin:0;flex:1;min-width:150px}#caseList{margin-top:14px}
+#events{border-left:2px solid #b3d8d3;margin:20px 10px;padding-left:23px}
+#events div{position:relative;margin-bottom:20px;overflow-wrap:anywhere}
+#events div:before{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#118275;left:-30px;top:5px}
+#events time{display:block;font-size:13px;color:#617086}
+#timeline{margin:20px 0}article>*{min-width:0}button,select,input{max-width:100%}#desk{overflow-wrap:anywhere}
+@media(max-width:1080px){.plots{grid-template-columns:1fr}#stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:850px){#sidebar{position:static;flex-direction:row;width:100%;overflow:auto;padding:8px}#sidebar strong,#sidebar small{display:none!important}#sidebar button{white-space:nowrap;padding:9px}.signed main{margin:0}.signed header strong{display:flex;font-size:18px}#who{overflow-wrap:anywhere}header{gap:6px}#logout{padding:9px}.caseRow{grid-template-columns:1fr 1.5fr}.caseRow span:last-child{display:none}.panel,#stats>div,#evidence,form,section,#auth{padding:15px}.controls label{min-width:0;flex-basis:100%}#stats,.plots{gap:9px}#lookup{flex-basis:100%}#searchForm .controls label{min-width:100%}}
+@media print{#sidebar,#topline,#timeline,header{display:none!important}.signed main{margin:0}}
+#documents{margin:24px 0 10px;padding:20px;background:#f2f7fa;border:1px solid #cedee7;border-radius:14px}
+#docPreview{padding:20px;margin:12px 0 18px;background:white;border-radius:8px;white-space:pre-wrap;max-height:430px;overflow:auto;overflow-wrap:anywhere}
+#docPreview h4{color:#106658;margin:14px 0 4px}#docPreview p{margin:4px 0}#documents h3{margin:6px 0}
+#strategies{margin:20px 0;padding:16px;border:1px solid #cfe1df;border-radius:14px;background:#f4f9f8}
+#strategies h3{margin:4px 0}#strategies .choice{display:block;padding:15px;border:1px solid #dbe6e6;border-radius:10px;background:white;margin:10px 0;font-weight:400}
+#strategies .choice:has(:checked){border:2px solid #15766b}
+#strategies .choice p{margin:6px 0}#strategies .choice span{color:#53667b}
+#strategies small{margin-left:7px;display:inline-block}#strategies input[type=radio]{width:auto;margin-top:0;accent-color:#13665a;margin-right:9px}
+#strategies details{margin-top:14px}#strategies button{margin:0 6px 5px 0}
+#feedback{background:#f2f6fc;padding:15px;border-radius:10px}#feedback select{max-width:210px;margin:0 8px 8px 0}#feedback span{display:block;font-size:14px}#feedback h4{margin:0 0 12px}
+.meterGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.meterGrid progress{display:block;width:100%;accent-color:#128777;margin-top:10px}
+.meterGrid h2{font-size:24px;margin-top:10px}.meterGrid .rowFlex{background:#f4f8fa;padding:14px;border-radius:12px}
+#performance p{color:#526782;font-size:14px}.filters button{background:#edf3f9;color:#24435b;margin:0 6px 10px 0;padding:9px}
+.filters button[aria-pressed=true]{color:white;background:#14695f}
+#evalRows summary{display:grid;grid-template-columns:2fr 1fr 1.2fr 1fr;gap:8px;font-size:14px;margin:0}
+#evalRows summary span:last-child{text-align:right}#evalRows summary:hover{color:#09766b}
+#evalRows summary span:first-child:before{content:'＋ ';color:#12756a}#evalRows details[open] summary span:first-child:before{content:'− '}
+@media(max-width:780px){.meterGrid{grid-template-columns:1fr}#evalRows summary{grid-template-columns:1.5fr 1fr}}
+#sessionPanel{border:1px solid #dae1df;border-radius:18px;padding:26px;color:#172941;width:min(94vw,480px)}
+#sessionPanel::backdrop{background:#12254288}#sessionList div{background:#edf6f5;border-radius:10px;padding:12px;margin:6px 0}
+#sessionPanel button{margin:5px 2px}#dismiss,#sessions{background:#e2eeef;color:#174e4b}
+@media(max-width:570px){.signed header{flex-wrap:wrap}#sessions{padding:9px}.signed header small{order:4;width:100%}}
+</style>
+<nav hidden id="sidebar" aria-label="Workspace"><strong class="wordmark">ResolveAI</strong></nav><main><header><strong class="wordmark">ResolveAI</strong><small><span id="who">LOCAL DEMO</span></small><button hidden id="sessions">Sessions</button><button hidden id="logout">Sign out</button></header>
+<dialog id="sessionPanel" aria-labelledby="sessionTitle">
+<small>ACCOUNT ACCESS</small>
+<h2 id="sessionTitle">Sign-in sessions</h2>
+<p>Unexpired sign-ins for your account. An entry can remain after a browser closes or the server restarts.</p>
+<div id="sessionList"></div>
+<p id="sessionMsg" role="status"></p>
+<button id="revokeOthers" disabled>Sign out other sessions</button>
+<button id="dismiss">Close</button>
+</dialog>
+<form id="auth" style="max-width:460px;margin:6vh auto">
+<small>PERSONAL WORKSPACE</small><h1>Case files</h1>
+<p>Sign in or create a local account to review your fictional cases.</p>
+<label>Username<input id="username" required pattern="[A-Za-z0-9_]{3,32}" autocomplete="username" placeholder="3–32 letters, digits or underscores"></label>
+<label>Password<input id="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="12–128 characters"></label>
+<button id="login">Sign in</button> <button id="register" style="background:#e1f1e9;color:#154937">Create account</button>
+<p role="status" id="error"></p></form>
+<div hidden id="desk">
+<div id="topline"><div><h1 id="heading">Case overview</h1><p id="subhead">Latest 50 cases by review date</p></div><button id="newCase">＋ New case</button></div>
+<div id="performance" hidden></div><div id="home">
+<div id="stats"></div>
+<div class="plots">
+<div class="panel"><h2>Timing findings</h2><div id="bars"></div><p>Select a finding to filter the case list.</p></div>
+<div class="panel"><h2>Evidence attached</h2><div id="fileChart"><div id="ring"><span id="percent"></span></div><div id="legend"></div></div><p>Share of cases with at least one document.</p></div>
+</div>
+<div class="panel" id="library"><div class="rowFlex"><h2>Cases</h2><input type="search" id="lookup" placeholder="Search ID or finding" aria-label="Search ID or finding"><button id="resetFilter">Reset</button></div><p id="showing" role="status"></p><div id="caseList"></div></div>
+</div>
+<div id="editor" hidden><h2>Was the complaint filed late?</h2>
+<p>Compare a replacement refusal with the store’s reporting window. Start with the fictional example or edit the fields.</p>
+<div class="controls"><label>Recent cases<select id="cases"><option value="">New case</option></select></label>
+<label>Saved revisions<select id="versions" disabled></select></label></div>
+<article><form id="caseForm">
+<label>A · Delivery record<input type="date" name="delivery" value="2026-12-10"></label>
+<label>B · First complaint receipt<input type="date" name="complaint" value="2026-12-12"></label>
+<label>C · Policy window in calendar days<input name="days" type="number" min="1" max="365" value="7"></label>
+<label><input name="count_delivery" type="checkbox"> Count delivery as day one (otherwise day zero)</label>
+<label>D · Reason given by seller<select name="reason"><option value="late">Reported too late</option><option value="other">Another reason</option><option value="unknown">Unknown</option></select></label>
+<button>Review evidence</button> <button type="button" id="save" disabled>Save new case</button><output id="notice"></output></form>
+<section aria-live="polite"><small>REVIEW FINDING</small><h2 id="status"></h2><p id="detail"></p>
+<small id="caption"></small><p id="draft"></p><button id="print" hidden onclick="window.print()">Print / Save PDF</button></section></article>
+<div id="evidence"><small>CASE DOCUMENTS</small><h2>Evidence</h2>
+<form id="attach" hidden><label>PDF, PNG or JPEG · 5 MiB maximum · up to 10 PDF pages
+<input id="attachment" type="file" accept=".pdf,.png,.jpg,.jpeg" required></label>
+<button id="upload">Upload and extract text</button></form>
+<p role="status" id="fileNote"></p><div id="flow" hidden>
+<small>LANGGRAPH · PRIVATE REVIEW</small>
+<h2>Case workflow</h2>
+<p>Check one order at a time. Starting a new review replaces the active plan for this case. Approval records your decision locally. Nothing is sent.</p>
+<div class="controls"><label>Order for new review<select id="flowOrder"></select></label>
+<label>Complaint type<select id="flowCategory"><option value="auto">Automatic</option><option value="damage">Damage</option><option value="refund">Refund</option><option value="delivery">Delivery</option><option value="billing">Billing</option><option value="general">General</option></select></label></div>
+<label>Seller reply for this review<select id="replyState"><option value="unknown">No update recorded</option><option value="waiting">Waiting for a reply</option><option value="declined">Declined</option><option value="overdue">Overdue per seller’s promised date</option></select></label>
+<label>Evidence question (optional)<input id="flowQuestion" maxlength="300" placeholder="Why was the replacement refused?"></label>
+<label><input id="flowNli" type="checkbox"> Check support statements with NLI</label>
+<label><input id="flowModel" type="checkbox"> Use local Ollama for tool ordering and an answer draft</label>
+<button id="startFlow">Start review</button><button id="reloadFlow">Reload saved workflow</button>
+<p id="flowStatus" role="status"></p><div id="plan"></div>
+<div id="flowControls" hidden>
+<label>Review note (required for return)<input id="reviewNote" maxlength="500" placeholder="What should be checked?"></label>
+<button id="approvePlan">Approve plan</button><button id="returnPlan">Return for revision</button></div>
+<button id="downloadPlan" hidden>Download review JSON</button></div>
+<form hidden id="searchForm">
+<small>HYBRID SEARCH · BM25 + MINILM</small>
+<h2>Ask about this case</h2><p>Find a payment, delivery date, order number or rejection reason. Check the cited pages before using an answer.</p>
+<div class="controls"><label>Question or phrase<input type="search" id="query" maxlength="400" required placeholder="Why was the replacement rejected?"></label>
+<label>Results<select id="limit"><option>3</option><option selected>5</option><option>10</option></select></label></div>
+<label>Check a draft against this question (optional)
+<textarea id="candidate" maxlength="400" rows="2" placeholder="You paid INR 2499. The seller approved a refund."></textarea></label>
+<small>Use one fact per sentence. A typed draft takes priority over Ollama.</small>
+<label><input type="checkbox" id="useLLM"> Use local Ollama for a draft (optional)</label>
+<button id="find">Ask ResolveAI</button>
+<div id="reply" hidden><small id="answerKind"></small><p id="answerText"></p><div id="modelNote"></div><div id="validation" aria-live="polite"></div></div>
+<p id="searchNote" role="status"></p><div id="hits"></div></form>
+<div id="coverageBox" hidden>
+<small>DOCUMENT CHECKLIST</small><h2>Evidence completeness</h2>
+<p>Each requirement counts once per order. These demo weights measure documentation only. They do not predict a complaint outcome.</p>
+<div class="controls">
+<label>Order<select id="orderSelect"><option value="">All orders</option></select></label>
+<label>Complaint type<select id="category"><option value="auto">Detect automatically</option><option value="damage">Damaged product</option><option value="refund">Refund delay</option><option value="billing">Billing dispute</option><option value="delivery">Delivery problem</option><option value="general">General complaint</option></select></label></div>
+<button type="button" id="runCoverage">Check completeness</button>
+<button type="button" hidden id="exportCoverage">Download checklist</button>
+<p id="coverageNote" role="status"></p><div id="coverageRows"></div></div>
+<div hidden id="auditBox">
+<small>DOCUMENT COMPARISON</small><h2>Check for contradictions</h2>
+<p>Compare pages with the same order ID. Check original documents before acting. If a case contains several orders, use this report to review them separately.</p>
+<label><input type="checkbox" id="nli"> Compare support statements with the optional local NLI model</label>
+<button type="button" id="runAudit">Run evidence checks</button>
+<button type="button" hidden id="exportAudit">Download report</button>
+<p id="auditStatus" role="status"></p><div id="auditRows"></div></div>
+<div id="files"></div></div>
+<div id="structured" hidden><form id="fieldForm">
+<small>DOCUMENT REVIEW</small><h2>Check extracted fields</h2>
+<p>Verify the order IDs and dates against the original files. A support message date may be later than the first complaint. Each confirmation replaces the current selection. Blank fields are omitted.</p>
+<div id="grid"></div>
+<button id="confirmFields">Confirm selected fields</button>
+<p id="fieldMsg" role="status"></p>
+<div id="actions" hidden><button type="button" id="copyFields">Copy to review and clear missing fields</button><button type="button" id="exportFields">Download JSON</button></div>
+</form></div><div id="timeline" class="panel"><h2>Investigation timeline</h2><div id="events"></div></div><footer> A–D refer to the fields you entered. Verify each against the original record. This check covers timing only. Saving stores a snapshot in local PostgreSQL. Use fictional data only. No messages are sent.</footer></div></div></main>
+<script>
+const el=id=>document.getElementById(id), form=el('caseForm');
+let revision=0;
+function clearResult(message){
+ revision++;el('save').disabled=true;
+ el('status').textContent=message;
+ for(const key of ['detail','caption','draft'])el(key).textContent='';
+ el('print').hidden=true;
+}
+form.oninput=()=>clearResult('Review the updated entries');
+form.onsubmit=async e=>{
+ e.preventDefault();clearResult('Checking dates…');
+ const current=revision, data=Object.fromEntries(new FormData(form));
+ data.days=data.days?Number(data.days):null;
+ data.count_delivery=!!data.count_delivery;
+ for(const key of ['delivery','complaint'])data[key]=data[key]||null;
+ try{
+ const response=await authorized('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ if(!response.ok)throw Error();
+ const result=await response.json();
+ if(current!==revision)return;
+ el('save').disabled=false; el('status').textContent=result.status;el('detail').textContent=result.detail;
+ el('caption').textContent=result.draft?'DRAFT FOR YOUR REVIEW':'';
+ el('draft').textContent=result.draft||'';el('print').hidden=false;
+ }catch{if(current===revision)clearResult('Check the inputs and local server.')}
+};
+const cases=el('cases'), versions=el('versions'), save=el('save');
+let historyRows=[], pending=false;
+function lock(flag){
+ pending=flag;
+ for(const input of el('desk').querySelectorAll('input,select,form button'))input.disabled=flag;
+ versions.disabled=flag||!cases.value;
+ save.disabled=true;
+}
+async function api(path, options){
+ const response=await authorized(path,options);
+ if(!response.ok)throw Error();
+ return response.json();
+}
+async function recent(id=''){
+ const rows=await api('/cases');portfolio=rows;if(!el('home').hidden)paint();
+ cases.replaceChildren(new Option('New case',''));
+ for(const row of rows)cases.add(new Option(row.case_id.slice(0,8)+' · '+row.status,row.case_id));
+ if(id&&!rows.some(r=>r.case_id===id))cases.add(new Option(id,id));
+ cases.value=id;
+}
+function showRow(){
+ const row=historyRows[versions.selectedIndex];
+ if(row){
+  for(const key of ['delivery','complaint','days','reason'])form.elements[key].value=row[key]??'';
+  form.elements.count_delivery.checked=row.count_delivery;
+  el('notice').textContent='Saved finding: '+row.result.status+' · '+row.rule_version;
+ }else{form.reset();el('notice').textContent='Fictional example loaded.'}
+ save.textContent=cases.value?'Save revision':'Save new case';
+ lock(false);form.requestSubmit();
+}
+async function load(){
+ historyRows=[];clearResult('Loading…');resetFiles();lock(true);
+ try{
+  historyRows=cases.value?await api('/cases/'+cases.value):[];
+  versions.replaceChildren();
+  for(const row of historyRows)versions.add(new Option('Revision '+row.revision+' · '+new Date(row.created_at).toLocaleString(),row.revision));
+  showRow();if(!el("editor").hidden)el("heading").textContent=cases.value?"Case "+cases.value.slice(0,8):"New case";await refreshFiles();
+ }catch{clearResult('Could not open case. Reload the page.');cases.disabled=false}
+}
+cases.onchange=load;versions.onchange=showRow;
+save.onclick=async()=>{
+ if(pending||!form.reportValidity())return;
+ const data=Object.fromEntries(new FormData(form));
+ data.days=data.days?Number(data.days):null;
+ data.count_delivery=!!data.count_delivery;
+ for(const key of ['delivery','complaint'])data[key]=data[key]||null;
+ lock(true);
+ try{
+  const row=await api(cases.value?'/cases/'+cases.value+'/reviews':'/cases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  await recent(row.case_id);await load();
+ }catch{lock(false);clearResult('Save unconfirmed. Reload and check recent cases.')}
+};
+let evidenceVersion=0;
+function resetFiles(){
+ clearSearch();resetAudit();clearCoverage();clearWorkflow();attached=[];timeline();
+ fields=null;el('structured').hidden=true;el('grid').replaceChildren();
+ evidenceVersion++;
+ el('files').replaceChildren();
+ el('attachment').value='';
+ el('attach').hidden=true;
+ el('fileNote').textContent=cases.value?'Loading documents…':'Save or select a case to attach evidence.';
+}
+async function refreshFiles(){
+ resetFiles();
+ if(!cases.value)return;
+ const version=evidenceVersion, base='/cases/'+cases.value+'/evidence';
+ try{
+  const rows=await api(base);
+  if(version!==evidenceVersion)return;
+  el('attach').hidden=false;attached=rows;timeline();
+  const current=portfolio.find(r=>r.case_id===cases.value);
+  if(current){current.documents=rows.length;current.pages=rows.reduce((n,d)=>n+d.pages.length,0);if(!el('home').hidden)paint()}
+  el('fileNote').textContent=rows.length?rows.length+' attached · Verify text against each original.':'No documents attached yet.';
+  for(const row of rows){
+   const panel=document.createElement('details'), title=document.createElement('summary');
+   panel.dataset.doc=row.id;title.textContent=row.filename+' · '+row.pages.length+' page(s)';
+   panel.append(title);
+   panel.open=el('files').childElementCount===0;
+   for(const page of row.pages){
+    const heading=document.createElement('small'), block=document.createElement('pre');
+    heading.textContent='PAGE '+page.number+' / '+page.method+(page.truncated?' · TEXT TRUNCATED':'');
+    block.textContent=page.text||'No readable text. Check the original or upload a clearer copy.';
+    panel.append(heading,block);
+   }
+   const link=document.createElement('button');
+   link.textContent='Download original';
+   link.onclick=async()=>{
+    try{
+     const res=await authorized(base+'/'+row.id+'/original');
+     if(!res.ok)throw Error();
+     const a=document.createElement('a');
+     a.download=row.filename;a.href=URL.createObjectURL(await res.blob());a.click();
+     setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    }catch{link.textContent='Download failed. Retry'}
+   };
+   panel.append(link);el('files').append(panel);
+  }
+  el('coverageBox').hidden=!rows.length;
+  searchForm.hidden=!rows.length;el("auditBox").hidden=!rows.length;
+  if(rows.length){
+   workflowCall("load");
+   const data=await api('/cases/'+cases.value+'/fields');
+   if(version===evidenceVersion)renderFields(data);
+  }
+ }catch{if(version===evidenceVersion)el('fileNote').textContent='Could not load documents or fields.'}
+}
+el('attach').onsubmit=async event=>{
+ event.preventDefault();
+ if(!cases.value||pending)return;
+ const file=el('attachment').files[0];
+ const note=el('fileNote');
+ if(!file||file.size>5242880){note.textContent='Select a file up to 5 MiB.';return}
+ const body=new FormData();body.append('file',file);
+ const version=++evidenceVersion;
+ const base='/cases/'+cases.value+'/evidence';
+ el('upload').disabled=true;note.textContent='Reading document…';
+ try{
+  const r=await authorized(base,{method:'POST',body});
+  if(version!==evidenceVersion)return;
+  if(!r.ok){note.textContent=(await r.json()).detail;return}
+  await refreshFiles();
+ }catch{if(version===evidenceVersion)note.textContent='Upload unconfirmed. Reopen the case to check.'}
+ finally{el('upload').disabled=false}
+};
+
+const fieldNames={invoice_id:'Invoice ID',order_id:'Order ID',product:'Product',amount:'Amount',currency:'Currency code',delivery_date:'Delivery date',complaint_date:'First complaint date',replacement_window_days:'Reporting window (days)',rejection_reason:'Reason given by seller'};
+const fieldForm=el('fieldForm');
+let fields=null;
+function make(tag,parent,text){
+ const node=document.createElement(tag);
+ if(text!==undefined)node.textContent=text;
+ parent.append(node);return node;
+}
+function renderFields(data){
+ fields=data;
+ const latest=data.latest?.data;
+ el('grid').replaceChildren();
+ el('structured').hidden=false;
+ el('fieldMsg').textContent=data.stale?'Evidence changed. Review the new suggestions before confirming again.':latest?'Confirmed fields loaded. You can edit and reconfirm.':'Review each suggestion. Leave uncertain values blank.';
+ el('actions').hidden=!latest||data.stale;
+ for(const [key,label] of Object.entries(fieldNames)){
+  const options=data.candidates[key];
+  const box=make('div',el('grid'));
+  const header=make('label',box,label);
+  const input=make(key==='rejection_reason'?'select':'input',header);
+  input.name=key;
+  if(key==='rejection_reason'){
+   for(const [v,t] of [['','Unconfirmed'],['late','Reported too late'],['other','Other'],['unknown','Unknown']])input.add(new Option(t,v));
+  }else{
+   input.type=key.endsWith('_date')?'date':'text';
+   input.maxLength=160;
+   input.placeholder='Enter manually or omit';
+  }
+  const prior=latest?.values[key];
+  input.value=latest&&!data.stale?prior||'':options.length===1?options[0].value:'';
+  const badge=make('small',box,'');
+  function update(){
+   badge.textContent=(options.length>1?'CONFLICT · ':'')+(input.value?(options.some(o=>o.value===input.value)?'SOURCE MATCH':'MANUAL ENTRY'):'UNCONFIRMED');
+  }
+  update();input.oninput=update;
+  if(data.stale&&prior)make('p',box,'Previously confirmed: '+prior);
+  if(options.length){
+   const detail=make('details',box);detail.open=options.length>1;
+   make('summary',detail,options.length>1?'Compare values':'View source');
+   for(const opt of options){
+    const pick=make('button',detail,'Use '+opt.value);pick.type='button';
+    pick.onclick=()=>{input.value=opt.value;input.dispatchEvent(new Event('input',{bubbles:true}))};
+    for(const src of opt.sources){
+     make('p',detail,src.filename+' · p. '+src.page+' · '+src.method+' — '+src.quote);
+    }
+   }
+  }
+ }
+}
+fieldForm.oninput=()=>{el('actions').hidden=true;el('fieldMsg').textContent='Changes pending. Confirm to save.'};
+fieldForm.onsubmit=async event=>{
+ event.preventDefault();
+ const version=evidenceVersion;
+ const values={};
+ for(const [key,raw] of new FormData(fieldForm))if(raw.trim())values[key]=raw.trim();
+ const msg=el('fieldMsg');
+ if(!Object.keys(values).length){msg.textContent='Enter at least one value.';return}
+ el('confirmFields').disabled=true;
+ el('grid').inert=true;
+ try{
+  const res=await authorized('/cases/'+cases.value+'/fields',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({values,previous:fields.latest?.id??null,document_ids:fields.document_ids})});
+  const row=await res.json();
+  if(version!==evidenceVersion)return;
+  if(!res.ok){msg.textContent=row.detail;return}
+  renderFields({...fields,latest:row,stale:false});
+  msg.textContent='Saved. Your timing review is unchanged.';
+ }catch{msg.textContent='Could not confirm. Reopen this case to check.'}
+ finally{el('grid').inert=false;el('confirmFields').disabled=false}
+};
+el('copyFields').onclick=()=>{
+ const v=fields.latest.data.values;
+ form.elements.delivery.value=v.delivery_date||'';
+ form.elements.complaint.value=v.complaint_date||'';
+ form.elements.days.value=v.replacement_window_days||'';
+ form.elements.reason.value=v.rejection_reason||'unknown';
+ clearResult('Verify the counting rule, then review.');
+ el('notice').textContent='Copied confirmed fields. Missing values cleared. Check whether delivery counts as day one.';
+ form.scrollIntoView();
+};
+el('exportFields').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({case_id:cases.value,...fields.latest},null,2)],{type:'application/json'}));
+ a.download='confirmed-'+cases.value+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+
+const searchForm=el('searchForm');
+let searchSequence=0;
+function clearSearch(){
+ searchSequence++;el('reply').hidden=true;
+ searchForm.hidden=true;
+ searchForm.reset();
+ el('hits').replaceChildren();
+ el('searchNote').textContent='';
+ el('find').disabled=false;
+}
+function showValidation(box,check){
+ box.replaceChildren();
+ if(!check)return;
+ const labels={matched:'Draft matched',withheld:'Draft withheld',insufficient:'Insufficient evidence',conflict:'Conflicting values',extracted:'Extracted from evidence'};
+ make('h3',box,labels[check.verdict]||'Review evidence');
+ make('p',box,check.reason);
+ for(const c of check.claims){
+  make('p',box,'Claim '+c.number+' · '+(c.passed?'Passed':'Review')+' — '+c.reason);
+ }
+ for(const src of check.sources){
+  const d=make('details',box);
+  make('summary',d,src.filename+' · Page '+src.page+' · '+src.value);
+  make('blockquote',d,src.quote);
+ }
+ make('small',box,'Checks use extracted text. Verify the original page before relying on a result.');
+}
+searchForm.onsubmit=async event=>{
+ event.preventDefault();
+ const query=el('query').value.trim(), key=cases.value;
+ if(!query||!key||pending)return;
+ const seq=++searchSequence;
+ const note=el('searchNote'), hits=el('hits');
+ hits.replaceChildren();el('reply').hidden=true;
+ el('find').disabled=true;note.textContent='Checking the index and ranking passages…';
+ try{
+  const res=await authorized('/cases/'+key+'/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,candidate:el('candidate').value,use_llm:el('useLLM').checked,limit:Number(el('limit').value)})});
+  const data=await res.json();
+  if(seq!==searchSequence||cases.value!==key)return;
+  if(!res.ok){note.textContent=data.detail||'Search unavailable';return}
+  el('reply').hidden=false;el('reply').dataset.state=data.status;
+  el('answerKind').textContent=data.mode+' · '+data.status.toUpperCase();
+  showValidation(el('validation'),data.validation);el('answerText').textContent=data.answer;el('modelNote').textContent=data.note;
+  note.textContent=data.status==='review'?'Select one order to continue.':data.results.length?data.results.length+' results for “'+query+'” · '+data.added+' new passages indexed':'No readable text found. Upload a document with readable text.';
+  for(const [index,row] of data.results.entries()){
+   const card=make('div',hits);
+   make('small',card,'['+(index+1)+']   BM25 '+row.bm25.toFixed(2)+' · COSINE '+row.similarity.toFixed(3)+' · RRF '+row.rrf.toFixed(4));
+   make('h3',card,row.filename+' · Page '+row.page+' · Passage '+row.chunk+' · '+row.method);
+   make('p',card,row.text);
+   const btn=make('button',card,'Show source page');btn.type='button';
+   btn.onclick=()=>{
+    const panel=el('files').querySelector('[data-doc="'+row.document_id+'"]');
+    if(!panel)return;
+    panel.open=true;
+    const page=panel.querySelectorAll('pre')[row.page-1];
+    if(page){page.scrollIntoView({block:'center'});page.animate([{background:'#ffdfa0'},{background:'#f3f5f4'}],1700)}
+   };
+  }
+ }catch{if(seq===searchSequence)note.textContent='Could not run search. Check the local server.'}
+ finally{if(seq===searchSequence)el('find').disabled=false}
+};
+
+let lastAudit=null, auditSeq=0;
+function resetAudit(){
+ auditSeq++;lastAudit=null;
+ el('auditBox').hidden=true;
+ el('auditRows').replaceChildren();
+ el('auditStatus').textContent='';
+ el('exportAudit').hidden=true;
+ el('runAudit').disabled=false;
+}
+el('runAudit').onclick=async()=>{
+ const seq=++auditSeq,key=cases.value,output=el('auditRows'),note=el('auditStatus');
+ if(!key||pending)return;
+ el('runAudit').disabled=true;el('exportAudit').hidden=true;output.replaceChildren();
+ note.textContent='Comparing evidence by order…';
+ try{
+  const report=await api('/cases/'+key+'/audit?nli='+el('nli').checked);
+  if(seq!==auditSeq||key!==cases.value)return;
+  lastAudit=report;
+  note.textContent=report.orders.length+' orders · '+report.checks.filter(x=>x.status==='conflict').length+' rule conflicts · '+report.excluded.length+' pages excluded · NLI: '+report.nli;
+  const source=(parent,s)=>{
+   const detail=make('details',parent);
+   make('summary',detail,s.filename+' · page '+s.page+' · '+s.method);
+   make('p',detail,s.quote||'No readable text');
+   const btn=make('button',detail,'Show source page');btn.type='button';
+   btn.onclick=()=>{
+    const panel=el('files').querySelector('[data-doc="'+s.document_id+'"]');
+    if(panel){
+     panel.open=true;
+     panel.querySelectorAll('pre')[s.page-1]?.scrollIntoView({block:'center'});
+    }
+   };
+  };
+  for(const order of report.orders){
+   make('h3',output,'Order '+order);
+   for(const item of report.checks.filter(x=>x.order===order)){
+    const card=make('div',output);card.dataset.state=item.status;
+    make('small',card,item.code.toUpperCase()+' · '+item.status.toUpperCase());
+    make('p',card,item.message);
+    if(item.prediction)make('p',card,Object.entries(item.prediction.scores).map(([label,v])=>label+' '+v.toFixed(3)).join(' · '));
+    item.sources.forEach(s=>source(card,s));
+   }
+  }
+  for(const item of report.excluded){
+   const card=make('div',output);
+   make('small',card,'EXCLUDED · '+item.reason);source(card,item.source);
+  }
+  el('exportAudit').hidden=false;
+ }catch{if(seq===auditSeq)note.textContent='Check failed. Try without NLI or verify model setup.'}
+ finally{if(seq===auditSeq)el('runAudit').disabled=false}
+};
+el('exportAudit').onclick=()=>{
+ if(!lastAudit)return;
+ const a=document.createElement('a');
+ a.download='evidence-check-'+lastAudit.case_id+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(lastAudit,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+
+let checklist=null, coverageSeq=0;
+const category=el('category'),orderSelect=el('orderSelect');
+function clearCoverage(){
+ coverageSeq++;
+ checklist=null;
+ el('coverageBox').hidden=true;el('exportCoverage').hidden=true;
+ el('coverageRows').replaceChildren();
+ el('coverageNote').textContent='';
+ orderSelect.replaceChildren(new Option('All orders',''));category.value='auto';
+ el('runCoverage').disabled=false;
+}
+function goToSource(src){
+ const panel=el('files').querySelector('[data-doc="'+src.document_id+'"]');
+ if(!panel)return;
+ panel.open=true;
+ const page=panel.querySelectorAll('pre')[src.page-1];
+ page?.scrollIntoView({block:'center'});
+ page?.animate([{background:'#ffdfa0'},{background:'#f3f5f4'}],1600);
+}
+function sourceButton(box,src){
+ const button=make('button',box,src.filename+' · p. '+src.page);
+ button.type='button';button.onclick=()=>goToSource(src);
+}
+async function runCoverage(){
+ const key=cases.value, seq=++coverageSeq;
+ if(!key||pending)return;
+ const note=el('coverageNote'), out=el('coverageRows');
+ const chosen=orderSelect.value;
+ const params=new URLSearchParams({category:category.value});
+ if(chosen)params.set('order',chosen);
+ out.replaceChildren();note.textContent='Checking pages…';el('exportCoverage').hidden=true;
+ el('runCoverage').disabled=true;
+ try{
+  const data=await api('/cases/'+key+'/coverage?'+params);
+  if(seq!==coverageSeq||cases.value!==key)return;
+  checklist=data;
+  if(!chosen){
+   orderSelect.replaceChildren(new Option('All orders',''));
+   for(const r of data.orders)orderSelect.add(new Option('Order '+r.order,r.order));
+  }
+  note.textContent=data.orders.length?data.orders.length+' order(s) scored · '+data.excluded.length+' page(s) excluded':'No unique order ID found. Upload a readable page with one order number.';
+  for(const r of data.orders){
+   const group=make('div',out);group.className='orderCard';
+   make('small',group,'ORDER '+r.order+' · '+(category.value==='auto'?'AUTO':'MANUAL'));
+   make('h3',group,r.title);
+   const num=make('strong',group,r.score+' / 100');num.className='points';
+   const bar=make('progress',group);bar.max=100;bar.value=r.score;bar.setAttribute('aria-label','Checklist coverage for order '+r.order);
+   if(r.indicators.length!==1)make('p',group,'Category unclear. Select the order and choose a checklist manually.');
+   if(r.conflicts.length){
+    const warning=make('p',group,'Review '+r.conflicts.length+' conflict(s) · '+r.conflicts.map(c=>c.code).join(', ')+'. Coverage does not resolve these.');
+    warning.className='attention';
+   }
+   for(const item of r.items){
+    const line=make('div',group);line.className='evidenceLine';line.dataset.state=item.status;
+    make('b',line,item.label);make('span',line,item.status+' · '+item.points+'/'+item.weight);
+    if(item.action)make('p',line,item.action);
+    if(item.sources.length){
+     const info=make('details',line);make('summary',info,'View matched evidence');
+     for(const src of item.sources){
+      sourceButton(info,src.source);make('p',info,src.source.quote);
+     }
+    }
+   }
+   const quality=make('details',group);make('summary',quality,'Page quality and relevance');
+   for(const page of r.pages){
+    sourceButton(quality,page.source);make('p',quality,page.relevance+' · '+page.quality.join(', '));
+   }
+   make('h4',group,'Next steps');
+   if(r.actions.length){
+    const ol=make('ol',group);for(const action of r.actions)make('li',ol,action);
+   }else make('p',group,'Check the original documents and run the contradiction checks.');
+  }
+  if(data.excluded.length){
+   const excluded=make('details',out);make('summary',excluded,'Excluded pages');
+   for(const entry of data.excluded){sourceButton(excluded,entry.source);make('p',excluded,entry.reason)}
+  }
+  el('exportCoverage').hidden=false;
+ }catch{if(seq===coverageSeq)note.textContent='Could not score this case. Reopen it to refresh the evidence.'}
+ finally{if(seq===coverageSeq)el('runCoverage').disabled=false}
+}
+el('runCoverage').onclick=runCoverage;
+orderSelect.onchange=()=>{category.value='auto';runCoverage()};
+category.onchange=runCoverage;
+el('exportCoverage').onclick=()=>{
+ if(!checklist)return;
+ const a=document.createElement('a');
+ a.download='coverage-'+checklist.case_id+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(checklist,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+
+let runVersion=0,activeRun=null;
+function clearWorkflow(){
+ runVersion++;el('flow').inert=false;
+ activeRun=null;
+ el('flow').hidden=true;el('plan').replaceChildren();
+ el('flowControls').hidden=true;el('downloadPlan').hidden=true;
+ el('reviewNote').value='';el('flowQuestion').value='';
+ el('flowNli').checked=false;el('flowModel').checked=false;
+ el('flowStatus').textContent='';el('flowOrder').replaceChildren();
+ el('replyState').value='unknown';el('flowCategory').value='auto';
+}
+let documentVersion=0;
+function documentsPanel(parent,run){
+ const box=make('div',parent);box.id='documents';
+ make('small',box,'DOCUMENTS · LOCAL DOWNLOADS');
+ make('h3',box,'Prepare correspondence');
+ make('p',box,'Check references against your originals. Your review note stays private. Nothing is sent.');
+ const row=make('div',box);row.className='controls';
+ function choices(label,id,options){
+  const item=make('label',row,label);
+  const select=make('select',item);select.id=id;
+  for(const [value,title] of Object.entries(options))select.add(new Option(title,value));
+  return select;
+ }
+ const kind=choices('Document','docKind',{letter:'Complaint letter (.txt)',email:'Escalation email (.txt)',report:'Case report (.pdf)'});
+ const remedy=choices('Request','remedy',{review:'Review decision',replacement:'Replacement',refund:'Refund review',delivery:'Delivery assistance'});
+ const preview=make('div',box);preview.id='docPreview';
+ const label=make('label',box);
+ const check=make('input',label);check.id='confirmDoc';check.type='checkbox';
+ label.append(' I reviewed this document and approve this download.');
+ const download=make('button',box,'Download document');download.id='exportDoc';
+ const msg=make('p',box);msg.setAttribute('role','status');
+ const url='/cases/'+cases.value+'/workflows/'+run.id+'/documents';
+ const selected=run.strategies?.options.find(o=>o.key===run.decision?.strategy);
+ if(selected){
+  remedy.value=selected.remedy;
+  if(selected.key==='escalate')kind.value='email';
+  if(['verify','collect','wait'].includes(selected.key))kind.value='report';
+ }
+ let data=null;
+ function draw(){
+  check.checked=false;check.disabled=!data;download.disabled=true;
+  preview.replaceChildren();msg.textContent='';
+  if(!data)return;
+  if(kind.value==='report'){
+   for(const [title,lines] of data.report){
+    make('h4',preview,title);for(const line of lines)make('p',preview,line);
+   }
+  }else make('div',preview,data[kind.value]);
+  preview.scrollTop=0;
+ }
+ async function loadDoc(){
+  const seq=++documentVersion;
+  data=null;draw();msg.textContent='Preparing preview…';
+  try{
+   const res=await authorized(url+'?remedy='+remedy.value);
+   const result=await res.json();
+   if(seq!==documentVersion||!box.isConnected)return;
+   if(!res.ok)throw Error(result.detail);
+   data=result;draw();
+  }catch{if(seq===documentVersion)msg.textContent='Preview unavailable. Reload the workflow and check the current approval.'}
+ }
+ kind.onchange=draw;remedy.onchange=loadDoc;
+ check.onchange=()=>download.disabled=!data||!check.checked;
+ download.onclick=async()=>{
+  if(!data||!check.checked)return;
+  const type=kind.value;
+  kind.disabled=remedy.disabled=check.disabled=download.disabled=true;
+  try{
+   const res=await authorized(url,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({kind:type,remedy:remedy.value,fingerprint:data.fingerprint,approved:true})});
+   if(!res.ok)throw Error();
+   const blob=await res.blob();
+   if(!box.isConnected)return;
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+   a.download='resolve-'+type+'-'+run.id.slice(0,8)+(type==='report'?'.pdf':'.txt');
+   a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+   msg.textContent='Download prepared. No message was sent.';
+  }catch{data=null;draw();msg.textContent='Download unavailable. Reload the workflow to check for changes.'}
+  finally{kind.disabled=remedy.disabled=false;check.checked=false;check.disabled=!data}
+ };
+ loadDoc();
+}
+
+function showStrategies(parent,run){
+ const data=run.strategies;
+ if(!data){make('p',parent,'Start a new review to compare resolution options.');return}
+ const panel=make('div',parent);panel.id='strategies';
+ make('small',panel,'RESOLUTION PLANNER');
+ make('h3',panel,'Compare next steps');
+ make('p',panel,'Seller reply at review time · '+data.reply+'. Recommendations use your checklist and source checks. No action is sent.');
+ const editable=run.status==='awaiting_review'&&!run.stale;
+ for(const opt of data.options){
+  const card=make('label',panel);card.className='choice';
+  const selected=run.decision?.strategy===opt.key;
+  if(editable){
+   const radio=make('input',card);radio.type='radio';radio.name='strategy';radio.value=opt.key;
+   radio.disabled=!opt.enabled;radio.checked=opt.enabled&&opt.key===data.recommended;
+  }
+  make('b',card,opt.title);
+  if(selected)make('small',card,'APPROVED');
+  else if(!opt.enabled)make('small',card,'ON HOLD');
+  else if(opt.key===data.recommended)make('small',card,'RECOMMENDED');
+  make('p',card,opt.reason+' '+opt.action);
+  make('span',card,opt.tradeoff);
+ }
+ make('h4',panel,'Review source pages');
+ for(const src of data.sources)sourceButton(panel,src);
+ const details=make('details',panel);make('summary',details,'Follow-up plan');
+ for(const [title,action] of data.follow_up){make('b',details,title);make('p',details,action)}
+}
+
+function feedback(parent,run){
+ if(!run.strategies||run.stale)return;
+ const area=make('div',parent);area.id='feedback';
+ const key=cases.value;
+ const recommended=run.strategies.options.find(o=>o.key===run.strategies.recommended);
+ make('h4',area,'Rate the recommendation · '+recommended.title);
+ const select=make('select',area);select.id='rating';select.setAttribute('aria-label','Rate recommendation');
+ select.add(new Option('Choose a rating',''));
+ for(const v of ['helpful','unclear','irrelevant','missing evidence'])select.add(new Option(v[0].toUpperCase()+v.slice(1),v));
+ const btn=make('button',area,'Save feedback');btn.type='button';btn.id='rate';btn.disabled=true;select.onchange=()=>btn.disabled=!select.value;
+ const msg=make('span',area,'One rating per review. Saving again replaces it.');msg.setAttribute('role','status');
+ btn.onclick=async()=>{
+  btn.disabled=select.disabled=true;
+  try{
+   const data=await api('/cases/'+key+'/workflows/'+run.id+'/feedback',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating:select.value})});
+   msg.textContent='Saved · '+data.rating;
+  }catch{msg.textContent='Could not save. Start a new review if this one is outdated or predates Phase 17.'}
+  finally{btn.disabled=select.disabled=false}
+ };
+}
+let evalSeq=0;
+async function performancePage(){
+ const seq=++evalSeq,box=el('performance');
+ box.replaceChildren();
+ const header=make('div',box);header.className='rowFlex';
+ const note=make('p',header,'Loading activity…');
+ const refresh=make('button',header,'Refresh');refresh.onclick=performancePage;
+ try{
+  const {metrics,rows}=await api('/evaluations');
+  if(seq!==evalSeq)return;
+  note.textContent=rows.length?'Showing '+rows.length+' recent requests. Times include server processing.':'Ask a question or start a review to record activity.';
+  const grid=make('div',box);grid.className='meterGrid';
+  for(const [id,label] of [['ask','Case questions'],['workflow','Workflow starts']]){
+   const m=metrics[id], card=make('div',grid);card.className='panel';
+   make('small',card,label.toUpperCase());
+   make('h2',card,m.total+(m.total===1?' request':' requests'));
+   const times=make('div',card);times.className='rowFlex';
+   for(const [title,value] of [['Median',m.median_ms],['95th percentile',m.p95_ms]]){
+    const block=make('div',times);make('div',block,title);
+    make('strong',block,value==null?'—':value+' ms');
+   }
+   make('p',card,m.failed+' service failures · '+m.rejected+' rejected requests');
+   make('b',card,'Passages returned · '+m.retrieved+' of '+m.retrievals);
+   const bar=make('progress',card);bar.max=m.retrievals||1;bar.value=m.retrieved;bar.setAttribute('aria-label','Requests returning passages');
+   if(id==='workflow')make('p',card,m.rated?m.helpful+' of '+m.rated+(m.rated===1?' rating marked helpful':' ratings marked helpful'):'No recommendations rated yet.');
+  }
+  const history=make('div',box);history.className='panel';
+  make('h2',history,'Evaluation history');
+  make('p',history,'Passage counts measure availability. Check the source pages to judge accuracy.');
+  const filters=make('div',history);filters.className='filters';
+  const results=make('div',history);results.id='evalRows';
+  const groups={'All':()=>true,'Service failures':r=>['server error','service unavailable'].includes(r.outcome),'Rejected':r=>r.outcome==='request rejected','Evidence gaps':r=>['insufficient','conflict','withheld'].includes(r.verdict)||r.outcome==='review','Rated':r=>!!r.rating};
+  function draw(key){
+   results.replaceChildren();
+   for(const b of filters.children)b.setAttribute('aria-pressed',b.dataset.name===key);
+   const subset=rows.filter(groups[key]);
+   if(!subset.length)make('p',results,'No matching requests.');
+   for(const r of subset){
+    const d=make('details',results),summary=make('summary',d);
+    make('span',summary,new Date(r.recorded_at).toLocaleString());
+    make('b',summary,r.operation==='ask'?'Question':'Workflow');
+    make('span',summary,(r.verdict||r.outcome).replaceAll('_',' '));
+    make('span',summary,Math.round(r.elapsed_ms)+' ms');
+    make('p',d,'Case #'+r.case_id.slice(0,8)+' · '+r.outcome.replaceAll('_',' ')+' · Passages returned '+(r.passages??'—'));
+    if(r.strategy)make('p',d,'Recommendation · '+r.strategy+' · Feedback · '+(r.rating||'Unrated'));
+    if(groups['Service failures'](r))make('p',d,'Check the readiness endpoint and API logs before retrying.');
+    if(groups.Rejected(r))make('p',d,'Check the order selection and request inputs.');
+    if(groups['Evidence gaps'](r))make('p',d,'Compare the cited pages, narrow the question or add missing evidence.');
+    if(portfolio.some(x=>x.case_id===r.case_id))make('button',d,'Open current case').onclick=()=>openCase(r.case_id);
+   }
+  }
+  for(const [key,test] of Object.entries(groups)){
+   const b=make('button',filters,key+' · '+rows.filter(test).length);b.dataset.name=key;b.onclick=()=>draw(key);
+  }
+  draw('All');
+ }catch{note.textContent='Activity unavailable. Check the API and refresh.'}
+}
+
+function renderPlan(run){
+ activeRun=run;timeline();
+ const plan=el('plan');plan.replaceChildren();
+ el('downloadPlan').hidden=!run;
+ el('flowControls').hidden=!run||run.status!=='awaiting_review'||run.stale;
+ el('startFlow').textContent=run?'Start a new review':'Start review';
+ if(!run)return;
+ const text=run.stale?'OUTDATED · START AGAIN':run.status.replaceAll('_',' ').toUpperCase();
+ make('small',plan,'ORDER '+run.request.order+' · '+text);
+ make('h3',plan,({investigate:'Check conflicting or missing information',collect:'Collect more evidence',summarize:'Review the completed checklist'})[run.route]);
+ make('p',plan,run.checklist.title+' · '+run.checklist.score+'/100 coverage · '+(run.verified?'Source text located':'Source check incomplete'));
+ showStrategies(plan,run);feedback(plan,run);
+ const actions=make('ol',plan);for(const action of run.actions)make('li',actions,action);
+ for(const item of run.audit.checks){
+  if(!['conflict','prediction','review'].includes(item.status))continue;
+  const d=make('details',plan);make('summary',d,item.code+' · '+item.status);
+  make('p',d,item.message);for(const src of item.sources)sourceButton(d,src);
+ }
+ make('h4',plan,run.retrieval.question);
+ make('p',plan,run.retrieval.answer);
+ if(run.retrieval.validation)showValidation(make('div',plan),run.retrieval.validation);
+ else make('p',plan,'Legacy review. Start a new run to check claims.');
+ make('p',plan,run.retrieval.mode+' '+run.retrieval.note);
+ for(const [i,row] of run.retrieval.results.entries()){
+  const btn=make('button',plan,'['+(i+1)+'] '+row.filename+' · p. '+row.page);
+  btn.onclick=()=>goToSource(row);
+ }
+ const log=make('details',plan);make('summary',log,'Workflow steps and field candidates');
+ make('p',log,'Supervisor: '+run.plan.source+' · NLI: '+run.audit.nli);
+ const steps=make('ol',log);for(const step of run.steps)make('li',steps,step);
+ for(const [key,values] of Object.entries(run.fields))make('p',log,key.replaceAll('_',' ')+' · '+values.map(v=>v.value).join(' / '));
+ if(run.decision)make('p',plan,'Review note · '+(run.decision.note||'No note')+' · '+new Date(run.decision.at).toLocaleString());
+ el('approvePlan').disabled=!run.verified;
+ if(run.status==='approved'&&!run.stale&&run.verified)documentsPanel(plan,run);
+}
+async function workflowCall(action){
+ if(!cases.value||pending)return;
+ const seq=++runVersion,key=cases.value;
+ const status=el('flowStatus');
+ const base='/cases/'+key+'/workflows';
+ const controls=el('flow');
+ controls.hidden=false;controls.inert=true;
+ status.textContent=action==='start'?'Running order checks and retrieval…':'Loading saved workflow…';
+ try{
+  let path=base,body;
+  if(action==='start'){
+   body={reply:el('replyState').value,order:el('flowOrder').value,category:el('flowCategory').value,question:el('flowQuestion').value,nli:el('flowNli').checked,use_llm:el('flowModel').checked};
+  }else if(action!=='load'){
+   path+='/'+activeRun.id+'/decision';
+   body={decision:action,strategy:document.querySelector('#strategies input:checked')?.value,note:el('reviewNote').value};
+  }
+  const res=await authorized(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  if(seq!==runVersion||cases.value!==key)return;
+  const data=await res.json();
+  if(seq!==runVersion)return;
+  if(!res.ok){status.textContent=data.detail||'Refresh and try again.';return}
+  const run=action==='load'?data.run:data;
+  if(action==='load'){
+   el('flowOrder').replaceChildren(...data.orders.map(o=>new Option(o,o)));
+   if(run&&data.orders.includes(run.request.order)){
+    el('flowOrder').value=run.request.order;el('replyState').value=run.request.reply||'unknown';
+    el('flowCategory').value=run.request.category;
+   }
+   el('startFlow').disabled=!data.orders.length;
+  }
+  if(action==='start'){const item=portfolio.find(r=>r.case_id===key);if(item)item.runs++;if(!el('home').hidden)paint()}
+  renderPlan(run);
+  el('reviewNote').value='';
+  status.textContent=el('flowOrder').value?'':'Upload a page with one recognized order ID.';
+ }catch{if(seq===runVersion)status.textContent='Unable to confirm the result. Reload the workflow before retrying.'}
+ finally{if(seq===runVersion)controls.inert=false}
+}
+el("flowOrder").onchange=()=>{el("replyState").value="unknown";};
+el('startFlow').onclick=()=>workflowCall('start');
+el('reloadFlow').onclick=()=>workflowCall('load');
+el('approvePlan').onclick=()=>workflowCall('approve');
+el('returnPlan').onclick=()=>workflowCall('return');
+el('downloadPlan').onclick=()=>{
+ if(!activeRun)return;
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(activeRun,null,2)],{type:'application/json'}));
+ a.download='review-'+activeRun.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+
+let portfolio=[],filter='',attached=[],view='home';
+const navItems=[
+ ['home','Overview','M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'],
+ ['performance','Performance','M3 3v18h18M7 17v-5M12 17V6M17 17V9'],
+ ['library','Cases','M2 6h8l2 2h10v12H2z'],
+ ['editor','Case review','M5 3h14v18H5z M8 8h8M8 12h8M8 16h5'],
+ ['evidence','Evidence','M6 3h8l5 5v13H6z M14 3v6h5M9 13h7M9 17h7'],
+ ['timeline','Timeline','M12 3a9 9 0 1 0 .1 0 M12 6v6l4 2']
+];
+for(const [id,label,path] of navItems){
+ const btn=make('button',el('sidebar'));btn.dataset.page=id;
+ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+label;
+ btn.onclick=()=>navigate(id);
+}
+make('small',el('sidebar'),'LOCAL WORKSPACE');
+function navigate(id){
+ view=id;
+ const home=['home','library'].includes(id);
+ el('performance').hidden=id!=='performance';el('home').hidden=!home;el('editor').hidden=home||id==='performance';
+ el('heading').textContent=home?'Case overview':cases.value?'Case '+cases.value.slice(0,8):'New case';
+ el('subhead').textContent=home?'Latest 50 cases by review date':'Review dates, supporting documents and decisions.';
+ for(const b of el('sidebar').querySelectorAll('button'))b.classList.toggle('active',b.dataset.page===id);
+ if(id==='performance'){
+  el('heading').textContent='AI performance';
+  el('subhead').textContent='Your latest 200 requests since Phase 17';
+  window.scrollTo(0,0);performancePage();return;
+ }
+ if(home)paint();
+ if(id==='home'||id==='editor')window.scrollTo(0,0);
+ else el(id).scrollIntoView({block:'start'});
+}
+function paint(){
+ const n=portfolio.length, count=portfolio.filter(x=>x.documents).length;
+ const stats=el('stats');stats.replaceChildren();
+ for(const [key,num] of [['CASES',n],['DOCUMENTS','documents'],['PAGES','pages'],['REVIEWS RUN','runs']]){
+  const box=make('div',stats);make('small',box,key);
+  make('span',box,typeof num==='number'?num:portfolio.reduce((a,r)=>a+r[num],0));
+ }
+ const bars=el('bars');bars.replaceChildren();
+ const labels=[...new Set(portfolio.map(x=>x.status))];
+ if(!n)make('p',bars,'Create your first case and save a review to see findings here.');
+ for(const [i,label] of labels.entries()){
+  const num=portfolio.filter(x=>x.status===label).length;
+  const b=make('button',bars);b.className='bar';b.setAttribute('aria-pressed',filter===label);
+  make('span',b,label);const fill=make('b',make('i',b));fill.style.width=num*100/n+'%';
+  fill.style.background=['#138677','#5272bc','#ca832d','#8658ad','#98525a'][i];
+  make('span',b,num);b.onclick=()=>selectFilter(label);
+ }
+ const pc=n?count*100/n:0;
+ el('ring').style.background='conic-gradient(#138677 '+pc+'%, #e1e9f0 0)';
+ el('percent').textContent=n?Math.round(pc)+'%':'—';
+ el('legend').replaceChildren();
+ for(const [title,value] of [['With files',count],['No files',n-count]]){
+  const btn=make('button',el('legend'),value+' · '+title);btn.onclick=()=>selectFilter(title);
+ }
+ listCases();
+}
+function selectFilter(value){
+ filter=filter===value?'':value;paint();el('library').scrollIntoView();
+}
+function listCases(){
+ const term=el('lookup').value.trim().toLowerCase();
+ const rows=portfolio.filter(r=>(r.case_id+' '+r.status).toLowerCase().includes(term)&&
+  (!filter||filter===r.status||(filter==='With files'&&r.documents)||(filter==='No files'&&!r.documents)));
+ const list=el('caseList');list.replaceChildren();
+ el('showing').textContent=rows.length+' of '+portfolio.length+' cases'+(filter?' · '+filter:'');
+ for(const r of rows){
+  const b=make('button',list);b.className='caseRow';
+  for(const v of ['#'+r.case_id.slice(0,8),r.status,r.documents+(r.documents===1?' file':' files'),new Date(r.created_at).toLocaleDateString(),'→'])make('span',b,v);
+  b.onclick=()=>openCase(r.case_id);
+ }
+ if(!rows.length)make('p',list,portfolio.length?'No matches. Reset filters to see all cases.':'Choose New case to try the fictional example.');
+}
+function openCase(id){
+ if(pending)return;
+ cases.value=id;navigate('editor');load();
+}
+el('newCase').onclick=()=>openCase('');
+el('lookup').oninput=listCases;
+el('resetFilter').onclick=()=>{filter='';el('lookup').value='';paint()};
+function timeline(){
+ const box=el('events');box.replaceChildren();
+ const events=historyRows.map(r=>[r.created_at,'Revision '+r.revision+' · '+r.result.status]);
+ for(const d of attached)events.push([d.created_at,'Uploaded '+d.filename+' · '+d.pages.length+(d.pages.length===1?' page':' pages')]);
+ if(!events.length)make('p',box,'Save a case to start its timeline.');
+ for(const [date,label] of events.sort((a,b)=>new Date(b[0])-new Date(a[0]))){
+  const d=make('div',box);make('time',d,new Date(date).toLocaleString());make('b',d,label);
+ }
+ if(activeRun){
+  make('h3',box,'Latest workflow · '+(activeRun.stale?'Outdated':activeRun.status.replaceAll('_',' ')));
+  const ol=make('ol',box);for(const step of activeRun.steps||[])make('li',ol,step);
+ }
+}
+
+let token='';
+async function authorized(path, options={}){
+ const result=await fetch(path,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});
+ if(result.status===401)location.reload();
+ return result;
+}
+el('auth').onsubmit=async e=>{
+ e.preventDefault();
+ const body=JSON.stringify({username:el('username').value,password:el('password').value});
+ const post=async path=>{
+  const r=await fetch('/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body});
+  if(r.status===429)throw Error('Please retry in '+r.headers.get('Retry-After')+' seconds.');
+  return r;
+ };
+ el('error').textContent='Please wait…';
+ el('login').disabled=el('register').disabled=true;
+ try{
+  if(e.submitter===el('register')){
+   const r=await post('register');
+   if(!r.ok)throw Error(r.status===409?'Username unavailable.':'Check the username and password.');
+  }
+  const r=await post('login');
+  if(!r.ok)throw Error('Sign-in failed. Check your details.');
+  const session=await r.json();
+  token=session.access_token;
+  el('password').value='';
+  el('who').textContent=session.username;
+  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;el('sessions').hidden=false;
+  setTimeout(()=>location.reload(),session.expires_in*1000);
+  lock(true);
+  await recent();await load();document.body.classList.add('signed');el('sidebar').hidden=false;navigate('home');
+ }catch(err){el('error').textContent=err.message;if(token) clearResult('Unable to load cases. Reload the page.')}
+ finally{el('login').disabled=el('register').disabled=false}
+};
+let sessionSeq=0;
+async function refreshSessions(revoke=false){
+ const seq=++sessionSeq, list=el('sessionList'), msg=el('sessionMsg'),button=el('revokeOthers');
+ button.disabled=true;list.replaceChildren();msg.textContent='Checking sessions…';
+ try{
+  const result=revoke?await api('/auth/logout-others',{method:'POST'}):null;
+  const rows=await api('/auth/sessions');
+  if(seq!==sessionSeq)return;
+  for(const r of rows)make('div',list,(r.current?'This session':'Other session')+' · Expires '+new Date(r.expires_at).toLocaleString());
+  button.disabled=!rows.some(r=>!r.current);
+  msg.textContent=result?'Other sessions signed out · '+result.revoked:'';
+ }catch{if(seq===sessionSeq)msg.textContent='Unable to confirm session status. Reopen to retry.'}
+}
+el('sessions').onclick=()=>{el('sessionPanel').showModal();refreshSessions()};
+el('dismiss').onclick=()=>el('sessionPanel').close();
+el('revokeOthers').onclick=()=>refreshSessions(true);
+el('logout').onclick=async()=>{
+ try{await authorized('/auth/logout',{method:'POST'})}
+ finally{token='';location.reload()}
+};
+</script></html>
