@@ -27,6 +27,10 @@ class Credentials(BaseModel):
     password: SecretStr = Field(min_length=12, max_length=128)
 
 
+class Registration(Credentials):
+    invite: SecretStr | None = Field(default=None, max_length=256)
+
+
 def unauthorized():
     return HTTPException(401, "Sign in again", headers={"WWW-Authenticate": "Bearer"})
 
@@ -53,7 +57,12 @@ def identity(credentials=Depends(bearer)):
 
 
 @router.post("/register", status_code=201)
-def register(data: Credentials):
+def register(data: Registration):
+    if os.getenv("RESOLVE_HOSTED") == "1" or os.getenv("RENDER") == "true":
+        expected = os.getenv("RESOLVE_INVITE", "")
+        supplied = data.invite.get_secret_value() if data.invite else ""
+        if len(expected) < 32 or not secrets.compare_digest(expected.encode(), supplied.encode()):
+            raise HTTPException(403, "A valid invitation is required")
     username = data.username.lower()
     hashed = hasher.hash(data.password.get_secret_value())
     try:

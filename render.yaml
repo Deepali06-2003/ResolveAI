@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: resolveai-case-review
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /ready
+    autoDeployTrigger: "off"
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: resolveai-db
+          property: connectionString
+      - key: RESOLVE_JWT_SECRET
+        generateValue: true
+      - key: RESOLVE_INVITE
+        generateValue: true
+      - key: RESOLVE_HOSTED
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+databases:
+  - name: resolveai-db
+    plan: free
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []

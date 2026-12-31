@@ -127,9 +127,10 @@ body:not(.signed){min-height:100vh;background:radial-gradient(ellipse at top lef
 </dialog>
 <form id="auth" style="max-width:460px;margin:6vh auto">
 <small>PERSONAL WORKSPACE</small><h1>Case files</h1>
-<p>Sign in or create a local account to review your fictional cases.</p>
+<p>Use fictional documents only. Case records are stored on the server.</p>
 <label>Username<input id="username" required pattern="[A-Za-z0-9_]{3,32}" autocomplete="username" placeholder="3–32 letters, digits or underscores"></label>
 <label>Password<input id="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="12–128 characters"></label>
+<label>Invite code for hosted sign-up only<input id="invite" type="password" autocomplete="off" maxlength="256"></label>
 <button id="login">Sign in</button> <button id="register" style="background:#e1f1e9;color:#154937">Create account</button>
 <p role="status" id="error"></p></form>
 <div hidden id="desk">
@@ -1034,8 +1035,9 @@ async function authorized(path, options={}){
 }
 el('auth').onsubmit=async e=>{
  e.preventDefault();
- const body=JSON.stringify({username:el('username').value,password:el('password').value});
+ const credentials={username:el('username').value,password:el('password').value};
  const post=async path=>{
+  const body=JSON.stringify(path==='register'?{...credentials,invite:el('invite').value}:credentials);
   const r=await fetch('/auth/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body});
   if(r.status===429)throw Error('Please retry in '+r.headers.get('Retry-After')+' seconds.');
   return r;
@@ -1045,13 +1047,14 @@ el('auth').onsubmit=async e=>{
  try{
   if(e.submitter===el('register')){
    const r=await post('register');
+   if(r.status===403)throw Error('Enter a valid invite code to create an account.');
    if(!r.ok)throw Error(r.status===409?'Username unavailable.':'Check the username and password.');
   }
   const r=await post('login');
   if(!r.ok)throw Error('Sign-in failed. Check your details.');
   const session=await r.json();
   token=session.access_token;
-  el('password').value='';
+  el('password').value='';el('invite').value='';
   el('who').textContent=session.username;
   el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;el('sessions').hidden=false;
   setTimeout(()=>location.reload(),session.expires_in*1000);
