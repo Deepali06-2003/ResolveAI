@@ -55,7 +55,15 @@ def main():
     subprocess.run(cmd+options[args.command],env=env,cwd=ROOT,check=True)
     if args.command=="benchmark":
         (ROOT/"results").mkdir(exist_ok=True)
-        subprocess.run(cmd+["cp","api:/tmp/report/.",str(ROOT/"results")],env=env,cwd=ROOT,check=True)
+        # Read inside the container so reports on the /tmp tmpfs are visible.
+        for name in ("metrics.json", "report.html"):
+            data=subprocess.check_output(cmd+["exec","-T","api","cat","/tmp/report/"+name],
+                                         env=env,cwd=ROOT)
+            if not data.strip():
+                raise SystemExit("Empty benchmark output: "+name)
+            if name=="metrics.json":
+                json.loads(data)
+            (ROOT/"results"/name).write_bytes(data)
 
 
 if __name__=="__main__":
