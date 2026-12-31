@@ -2,11 +2,13 @@
 
 **Review a disputed order using the records behind it.** ResolveAI extracts evidence from invoices and support conversations, checks whether the dates agree and prepares a response for human approval.
 
-[Offline demo](demo/index.html) · [Release guide](docs/release.md) · [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Sample case report](docs/example-report.pdf) · [User guide](docs/guide.md)
+[Try the interactive demo](https://resolveai-case-review.singh-7695.chatgpt.site/) · [Hosted workspace](https://resolveai-case-review.onrender.com/) · [Offline demo](demo/index.html) · [Release guide](docs/release.md) · [Run locally](#run-locally) · [Architecture](docs/architecture.md) · [API](docs/api.md) · [Sample case report](docs/example-report.pdf) · [User guide](docs/guide.md)
 
 ![Case overview with five fictional cases and filters for findings and missing files](docs/images/overview.png)
 
-Download and open **demo/index.html** for a self-contained walkthrough with a working date slider and sample PDF. The full app runs separately.
+**No login required** for the interactive demo. Move the complaint date past the deadline and compare the two ways to count delivery day. The walkthrough uses precomputed findings.
+
+**Invited testers** can sign in to the hosted workspace and select **Create sample case**. ResolveAI extracts text from a PDF invoice and a support screenshot. Start a review for order 1024, inspect the cited evidence and approve the plan before exporting a PDF. The free service may take a minute to wake up. Use fictional documents only.
 
 ## The case that explains the project
 
@@ -78,4 +80,4 @@ Open `results/report.html` locally after benchmarking. The included [example rep
 
 ## Scope
 
-Local portfolio demo for English-language fictional records. OCR can misread dates. Document coverage measures completeness, and a source match cannot establish the truth of a claim. The optional local model is off by default. There is no malware scanner, public hosting configuration or automatic filing. See [deployment and limitations](docs/deployment.md).
+Portfolio demo for English-language fictional records. OCR can misread dates. Document coverage measures completeness, and a source match cannot establish the truth of a claim. The optional local model is off by default. There is no malware scanner or automatic filing. See [hosted trial limits](docs/hosted-trial.md).

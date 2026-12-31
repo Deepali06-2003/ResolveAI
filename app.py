@@ -97,3 +97,10 @@ def recent_cases(user=Depends(identity)):
                   ORDER BY case_id, revision DESC) AS latest
             ORDER BY created_at DESC LIMIT 50
         """, (user["id"],)).fetchall()
+
+
+@app.get("/examples/{name}")
+def example_record(name: str, user=Depends(identity)):
+    if name not in ("invoice.pdf", "support.png"):
+        return JSONResponse({"detail": "Unknown example"}, status_code=404)
+    return FileResponse(db.ROOT / "samples" / name, filename=name)

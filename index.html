@@ -114,8 +114,24 @@ body:not(.signed){min-height:100vh;background:radial-gradient(ellipse at top lef
 #sessionPanel::backdrop{background:#12254288}#sessionList div{background:#edf6f5;border-radius:10px;padding:12px;margin:6px 0}
 #sessionPanel button{margin:5px 2px}#dismiss,#sessions{background:#e2eeef;color:#174e4b}
 @media(max-width:570px){.signed header{flex-wrap:wrap}#sessions{padding:9px}.signed header small{order:4;width:100%}}
+
+#entry{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;margin:7vh auto;max-width:1000px}
+#entry h1{font:normal clamp(36px,4.6vw,60px)/1.07 Georgia;letter-spacing:-1.6px;margin:18px 0}
+#entry p{color:#42566b;max-width:47ch}
+#entry a{color:#075c52;font-weight:650;text-underline-offset:4px}
+#entry .walk{display:inline-block;background:#123c39;color:white;padding:12px 19px;border-radius:8px;text-decoration:none;margin:0 14px 12px 0}
+#entry h2{font-size:24px;margin:0 0 8px}
+#entry #error{color:#90372a;margin:10px 0 0}
+#entry button{margin:4px 4px 0 0}
+#entry #inviteBox{margin-top:12px}
+#entry #inviteBox[open]{padding-bottom:2px}
+#entry #inviteBox summary{font-size:14px;color:#17675e}
+#samplePanel{background:#e3f3ee;padding:18px 22px;border-radius:14px;margin:12px 0 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+#samplePanel p{margin:3px 0 0}
+#samplePanel h2{margin:0}
+@media(max-width:780px){#entry{grid-template-columns:1fr;margin:24px auto;gap:24px}#auth{padding:22px}#entry h1{font-size:36px}#entry p{margin-bottom:14px}}
 </style>
-<nav hidden id="sidebar" aria-label="Workspace"><strong class="wordmark">ResolveAI</strong></nav><main><header><strong class="wordmark">ResolveAI</strong><small><span id="who">LOCAL DEMO</span></small><button hidden id="sessions">Sessions</button><button hidden id="logout">Sign out</button></header>
+<nav hidden id="sidebar" aria-label="Workspace"><strong class="wordmark">ResolveAI</strong></nav><main><header><strong class="wordmark">ResolveAI</strong><small><span id="who">CASE REVIEW</span></small><button hidden id="sessions">Sessions</button><button hidden id="logout">Sign out</button></header>
 <dialog id="sessionPanel" aria-labelledby="sessionTitle">
 <small>ACCOUNT ACCESS</small>
 <h2 id="sessionTitle">Sign-in sessions</h2>
@@ -125,17 +141,25 @@ body:not(.signed){min-height:100vh;background:radial-gradient(ellipse at top lef
 <button id="revokeOthers" disabled>Sign out other sessions</button>
 <button id="dismiss">Close</button>
 </dialog>
-<form id="auth" style="max-width:460px;margin:6vh auto">
-<small>PERSONAL WORKSPACE</small><h1>Case files</h1>
-<p>Use fictional documents only. Case records are stored on the server.</p>
+<div id="entry">
+<div><small>ORDER DISPUTES</small>
+<h1>Was the complaint really late?</h1>
+<p>A seller refused a replacement for damaged headphones. Compare the delivery date, the first support message and the seven-day policy to see whether the refusal holds up.</p>
+<a class="walk" href="https://resolveai-case-review.singh-7695.chatgpt.site/" target="_blank" rel="noopener">Try without signing in ↗</a>
+<a href="https://github.com/Deepali06-2003/ResolveAI" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+<form id="auth">
+<h2>Case workspace</h2>
+<p>Use fictional documents only. The server stores saved cases and evidence.</p>
 <label>Username<input id="username" required pattern="[A-Za-z0-9_]{3,32}" autocomplete="username" placeholder="3–32 letters, digits or underscores"></label>
 <label>Password<input id="password" type="password" required minlength="12" maxlength="128" autocomplete="current-password" placeholder="12–128 characters"></label>
-<label>Invite code for hosted sign-up only<input id="invite" type="password" autocomplete="off" maxlength="256"></label>
-<button id="login">Sign in</button> <button id="register" style="background:#e1f1e9;color:#154937">Create account</button>
-<p role="status" id="error"></p></form>
+<button id="login">Sign in</button><details id="inviteBox"><summary>Create an account</summary><label>Invitation code for hosted access<input id="invite" type="password" autocomplete="off" maxlength="256"></label>
+<button id="register" style="background:#e1f1e9;color:#154937">Create account</button></details>
+<p role="status" id="error"></p></form></div>
 <div hidden id="desk">
 <div id="topline"><div><h1 id="heading">Case overview</h1><p id="subhead">Latest 50 cases by review date</p></div><button id="newCase">＋ New case</button></div>
 <div id="performance" hidden></div><div id="home">
+<div id="samplePanel"><div><h2>Try order 1024</h2><p id="sampleNote" role="status">Save a fictional case and extract text from an invoice and a support screenshot.</p></div><button id="sampleCase">Create sample case</button></div>
 <div id="stats"></div>
 <div class="plots">
 <div class="panel"><h2>Timing findings</h2><div id="bars"></div><p>Select a finding to filter the case list.</p></div>
@@ -163,7 +187,7 @@ body:not(.signed){min-height:100vh;background:radial-gradient(ellipse at top lef
 <p role="status" id="fileNote"></p><div id="flow" hidden>
 <small>LANGGRAPH · PRIVATE REVIEW</small>
 <h2>Case workflow</h2>
-<p>Check one order at a time. Starting a new review replaces the active plan for this case. Approval records your decision locally. Nothing is sent.</p>
+<p>Check one order at a time. Starting a new review replaces the active plan for this case. Approval records your decision in this case. Nothing is sent.</p>
 <div class="controls"><label>Order for new review<select id="flowOrder"></select></label>
 <label>Complaint type<select id="flowCategory"><option value="auto">Automatic</option><option value="damage">Damage</option><option value="refund">Refund</option><option value="delivery">Delivery</option><option value="billing">Billing</option><option value="general">General</option></select></label></div>
 <label>Seller reply for this review<select id="replyState"><option value="unknown">No update recorded</option><option value="waiting">Waiting for a reply</option><option value="declined">Declined</option><option value="overdue">Overdue per seller’s promised date</option></select></label>
@@ -212,9 +236,12 @@ body:not(.signed){min-height:100vh;background:radial-gradient(ellipse at top lef
 <button id="confirmFields">Confirm selected fields</button>
 <p id="fieldMsg" role="status"></p>
 <div id="actions" hidden><button type="button" id="copyFields">Copy to review and clear missing fields</button><button type="button" id="exportFields">Download JSON</button></div>
-</form></div><div id="timeline" class="panel"><h2>Investigation timeline</h2><div id="events"></div></div><footer> A–D refer to the fields you entered. Verify each against the original record. This check covers timing only. Saving stores a snapshot in local PostgreSQL. Use fictional data only. No messages are sent.</footer></div></div></main>
+</form></div><div id="timeline" class="panel"><h2>Investigation timeline</h2><div id="events"></div></div><footer> A–D refer to the fields you entered. Verify each against the original record. This check covers timing only. Saving stores a snapshot in PostgreSQL. Use fictional data only. No messages are sent.</footer></div></div></main>
 <script>
 const el=id=>document.getElementById(id), form=el('caseForm');
+if(!['127.0.0.1','localhost','[::1]'].includes(location.hostname)){
+ for(const id of ['flowModel','useLLM']) el(id).closest('label').hidden=true;
+}
 let revision=0;
 function clearResult(message){
  revision++;el('save').disabled=true;
@@ -237,7 +264,7 @@ form.onsubmit=async e=>{
  el('save').disabled=false; el('status').textContent=result.status;el('detail').textContent=result.detail;
  el('caption').textContent=result.draft?'DRAFT FOR YOUR REVIEW':'';
  el('draft').textContent=result.draft||'';el('print').hidden=false;
- }catch{if(current===revision)clearResult('Check the inputs and local server.')}
+ }catch{if(current===revision)clearResult('Check the inputs and server connection.')}
 };
 const cases=el('cases'), versions=el('versions'), save=el('save');
 let historyRows=[], pending=false;
@@ -506,7 +533,7 @@ searchForm.onsubmit=async event=>{
     if(page){page.scrollIntoView({block:'center'});page.animate([{background:'#ffdfa0'},{background:'#f3f5f4'}],1700)}
    };
   }
- }catch{if(seq===searchSequence)note.textContent='Could not run search. Check the local server.'}
+ }catch{if(seq===searchSequence)note.textContent='Could not run search. Check the server.'}
  finally{if(seq===searchSequence)el('find').disabled=false}
 };
 
@@ -787,7 +814,7 @@ function feedback(parent,run){
   try{
    const data=await api('/cases/'+key+'/workflows/'+run.id+'/feedback',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating:select.value})});
    msg.textContent='Saved · '+data.rating;
-  }catch{msg.textContent='Could not save. Start a new review if this one is outdated or predates Phase 17.'}
+  }catch{msg.textContent='Could not save. Start a new review if this one is outdated.'}
   finally{btn.disabled=select.disabled=false}
  };
 }
@@ -947,7 +974,7 @@ for(const [id,label,path] of navItems){
  btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg>'+label;
  btn.onclick=()=>navigate(id);
 }
-make('small',el('sidebar'),'LOCAL WORKSPACE');
+make('small',el('sidebar'),'PRIVATE WORKSPACE');
 function navigate(id){
  view=id;
  const home=['home','library'].includes(id);
@@ -957,7 +984,7 @@ function navigate(id){
  for(const b of el('sidebar').querySelectorAll('button'))b.classList.toggle('active',b.dataset.page===id);
  if(id==='performance'){
   el('heading').textContent='AI performance';
-  el('subhead').textContent='Your latest 200 requests since Phase 17';
+  el('subhead').textContent='Your latest 200 requests';
   window.scrollTo(0,0);performancePage();return;
  }
  if(home)paint();
@@ -1011,6 +1038,33 @@ function openCase(id){
  cases.value=id;navigate('editor');load();
 }
 el('newCase').onclick=()=>openCase('');
+el('sampleCase').onclick=async()=>{
+ if(pending)return;
+ const msg=el('sampleNote'), btn=el('sampleCase');
+ const work=el('desk');
+ let id;
+ work.inert=true;btn.disabled=true;
+ try{
+  msg.textContent='Saving order 1024…';
+  const row=await api('/cases',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({delivery:'2026-12-10',complaint:'2026-12-12',days:7,reason:'late'})});
+  id=row.case_id;
+  for(const name of ['invoice.pdf','support.png']){
+   msg.textContent='Reading '+name+'…';
+   const r=await authorized('/examples/'+name,{});
+   if(!r.ok)throw Error();
+   const body=new FormData();body.append('file',await r.blob(),name);
+   await api('/cases/'+id+'/evidence',{method:'POST',body});
+  }
+  await recent(id);navigate('editor');await load();
+  el('flowQuestion').value='How much did I pay?';
+  el('notice').textContent='Sample saved. Open Evidence and start a review for order 1024.';
+  msg.textContent='Sample saved. Open it from Cases to continue.';
+ }catch{
+  msg.textContent=id?'Case saved. Check its evidence before retrying.':'Check Cases before retrying. The request could not be confirmed.';
+  await recent(id||'').catch(()=>{});
+ }finally{work.inert=false;btn.disabled=false}
+};
 el('lookup').oninput=listCases;
 el('resetFilter').onclick=()=>{filter='';el('lookup').value='';paint()};
 function timeline(){
@@ -1056,7 +1110,7 @@ el('auth').onsubmit=async e=>{
   token=session.access_token;
   el('password').value='';el('invite').value='';
   el('who').textContent=session.username;
-  el('auth').hidden=true;el('desk').hidden=false;el('logout').hidden=false;el('sessions').hidden=false;
+  el('entry').hidden=true;el('desk').hidden=false;el('logout').hidden=false;el('sessions').hidden=false;
   setTimeout(()=>location.reload(),session.expires_in*1000);
   lock(true);
   await recent();await load();document.body.classList.add('signed');el('sidebar').hidden=false;navigate('home');
